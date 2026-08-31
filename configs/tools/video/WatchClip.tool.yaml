@@ -1,0 +1,78 @@
+type: tool
+name: watch_clip
+description: >-
+  Watch a specific clip/segment of the video with detailed frame sampling.
+
+  HARD LIMITS (important):
+  1. Max clip duration per call: 120 seconds.
+  2. Max output frames per call: 30 frames.
+  3. If requested sampling would exceed 30 frames, the tool uses
+     "uniform_limited" sampling across the whole time range (not truncation).
+
+  Example:
+  - start_time=0, end_time=100, fps=1.0 would plan ~101 frames.
+  - Actual output is capped to 30 uniformly sampled frames over 0-100s.
+
+  Recommended Temporal-Sweep Workflow:
+  1. Call get_video_metadata first.
+  2. Build contiguous windows (e.g., [0,100], [100,200], [200,300] ...).
+  3. Before each watch_clip call, allocate a token budget per window.
+  4. If no evidence in current window, continue to next window.
+  5. If evidence appears, refine with smaller windows + denser sampling.
+
+  Per-window token budgeting:
+  - estimated_frames = min(30, floor(window_duration * fps) + 1)
+  - estimated_tokens ~= estimated_frames * tokens_per_frame
+  - rough tokens_per_frame guidance:
+    * 640p: ~15k-25k
+    * 360p: ~6k-12k
+    * 180p: ~2k-5k
+
+  Practical sampling guidance:
+  - Long first-pass sweep (100s window): use low fps (e.g., 0.1-0.2)
+  - Verification/refinement (short windows): use higher fps (e.g., 0.5-1.0)
+
+  Use this tool when you need:
+  - Precise temporal localization
+  - Detailed observation of a candidate interval
+  - Evidence verification around boundary timestamps
+
+input_schema:
+  type: object
+  properties:
+    video_path:
+      type: string
+      description: Absolute path to the video file
+    start_time:
+      type: number
+      description: >-
+        Start time in seconds (decimal allowed).
+        Example: 90.5 means 1m30.5s.
+    end_time:
+      type: number
+      description: >-
+        End time in seconds (decimal allowed).
+        Must be greater than start_time.
+        The tool will cap single-call duration at 120s if exceeded.
+    fps:
+      type: number
+      description: >-
+        Sampling FPS (default: 1.0).
+        Higher FPS gives denser temporal coverage but higher token cost.
+        Typical values:
+        - 0.1~0.2 for long first-pass windows
+        - 0.5~1.0 for refinement windows
+      default: 1.0
+    target_height:
+      type: integer
+      description: >-
+        Output frame height in pixels (default: 640).
+        Higher resolution gives better detail but higher token cost.
+        Typical values:
+        - 180/360 for coarse sweep
+        - 640 or original-like height for final verification
+      default: 640
+  required:
+    - video_path
+    - start_time
+    - end_time

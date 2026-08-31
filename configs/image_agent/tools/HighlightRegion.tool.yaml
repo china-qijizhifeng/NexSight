@@ -1,0 +1,61 @@
+type: tool
+name: highlight_region
+description: >-
+  Draw a colored bounding box on an image to highlight a region of interest.
+  
+  This tool helps you visualize and track which regions you're examining or have
+  already examined. The annotated image is returned so you can see your progress.
+  
+  Use this tool when:
+  - You want to mark areas you've already checked (to avoid redundant work)
+  - You need to show which region you're referring to
+  - You're systematically scanning the image and want to track coverage
+  - You want to visualize multiple regions of interest simultaneously
+  
+  You can use different colors and labels to categorize regions:
+  - Red: suspicious or anomalous areas
+  - Green: confirmed correct or verified areas
+  - Blue: areas to investigate further
+  - Yellow: uncertain or ambiguous areas
+  
+  Tip: Call this tool multiple times on the same image to mark several regions.
+
+input_schema:
+  type: object
+  properties:
+    image_path:
+      type: string
+      description: Absolute path to the image file
+    x1:
+      type: number
+      description: Left edge x-coordinate of the bounding box
+    y1:
+      type: number
+      description: Top edge y-coordinate of the bounding box
+    x2:
+      type: number
+      description: Right edge x-coordinate of the bounding box
+    y2:
+      type: number
+      description: Bottom edge y-coordinate of the bounding box
+    color:
+      type: string
+      description: Color of the bounding box (red, blue, green, yellow, orange, purple, etc.)
+      default: red
+    thickness:
+      type: integer
+      description: Line thickness in pixels (thicker = more visible)
+      default: 5
+    normalize:
+      type: boolean
+      description: If true, coordinates are normalized 0-1 values
+      default: false
+    label:
+      type: string
+      description: Optional text label to display above the box (e.g., "Area 1", "Suspicious")
+  required:
+    - image_path
+    - x1
+    - y1
+    - x2
+    - y2

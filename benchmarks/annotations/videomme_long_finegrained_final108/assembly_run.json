@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "run_type": "accepted_annotation_assembly",
+  "created_at": "2026-08-18T08:05:09.206283+00:00",
+  "selection_path": "legacy://NexVideoAgent/examples/video_understanding_agent/annotations/videomme_long_finegrained_balanced18_20260818/selection_final_54.jsonl",
+  "selection_sha256": "4a4ab6434037a2bb196ee1cd0b0594d15caf6d1aa540de1f35b2630982c1ec76",
+  "script_sha256": "2264d56c6d262878e5c02c0a9d4e82d7ae94d51aac243ef84e0633ca1c857149",
+  "items_per_video": 2,
+  "video_count": 54,
+  "annotation_count": 108,
+  "artifact_count": 407,
+  "sources": [
+    {
+      "priority": 1,
+      "annotations_path": "legacy://NexVideoAgent/examples/video_understanding_agent/annotations/videomme_long_finegrained_v1/accepted_final/accepted_annotations.jsonl",
+      "annotations_sha256": "dd9223157f75fbf75acc4dc294ef7043c01d3f8cf675c63c0b61215595acdfe3",
+      "artifact_root": "legacy://NexVideoAgent/examples/video_understanding_agent/annotations/videomme_long_finegrained_v1/accepted_final",
+      "chosen_count": 60
+    },
+    {
+      "priority": 2,
+      "annotations_path": "legacy://NexVideoAgent/examples/video_understanding_agent/annotations/videomme_long_finegrained_balanced18_20260818/final_new_balanced18/accepted_annotations.jsonl",
+      "annotations_sha256": "6425b5a6f34a1d96870d6245fb544101ba206c0a501afc6b25a02fa717773347",
+      "artifact_root": "legacy://NexVideoAgent/examples/video_understanding_agent/annotations/videomme_long_finegrained_balanced18_20260818/final_new_balanced18",
+      "chosen_count": 48
+    }
+  ],
+  "skipped": [],
+  "output_path": "legacy://NexVideoAgent/examples/video_understanding_agent/annotations/videomme_long_finegrained_balanced18_20260818/final_bundle_108/accepted_annotations.jsonl",
+  "output_sha256": "f562fcf8edb88fced84301661ab65ffd692a9e9ae92138007dda44d4f59a185e"
+}

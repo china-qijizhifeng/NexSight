@@ -1,0 +1,65 @@
+{
+  "valid": true,
+  "issues": [],
+  "record_count": 270,
+  "video_count": 111,
+  "maximum_items_per_video": 3,
+  "per_video_item_count_distribution": {
+    "1": 16,
+    "2": 31,
+    "3": 64
+  },
+  "per_domain": {
+    "Artistic Performance": 54,
+    "Film & Television": 54,
+    "Knowledge": 54,
+    "Life Record": 54,
+    "Sports Competition": 54
+  },
+  "per_capability": {
+    "cross_window_count": 45,
+    "event_order": 45,
+    "identity_tracking": 45,
+    "state_attribute_change": 45,
+    "temporal_boundary": 45,
+    "unlocalized_fact_retrieval": 45
+  },
+  "per_complexity": {
+    "challenging": 90,
+    "core": 90,
+    "stress": 90
+  },
+  "cell_counts": {
+    "Artistic Performance/unlocalized_fact_retrieval": 9,
+    "Artistic Performance/event_order": 9,
+    "Artistic Performance/cross_window_count": 9,
+    "Artistic Performance/identity_tracking": 9,
+    "Artistic Performance/state_attribute_change": 9,
+    "Artistic Performance/temporal_boundary": 9,
+    "Film & Television/unlocalized_fact_retrieval": 9,
+    "Film & Television/event_order": 9,
+    "Film & Television/cross_window_count": 9,
+    "Film & Television/identity_tracking": 9,
+    "Film & Television/state_attribute_change": 9,
+    "Film & Television/temporal_boundary": 9,
+    "Knowledge/unlocalized_fact_retrieval": 9,
+    "Knowledge/event_order": 9,
+    "Knowledge/cross_window_count": 9,
+    "Knowledge/identity_tracking": 9,
+    "Knowledge/state_attribute_change": 9,
+    "Knowledge/temporal_boundary": 9,
+    "Life Record/unlocalized_fact_retrieval": 9,
+    "Life Record/event_order": 9,
+    "Life Record/cross_window_count": 9,
+    "Life Record/identity_tracking": 9,
+    "Life Record/state_attribute_change": 9,
+    "Life Record/temporal_boundary": 9,
+    "Sports Competition/unlocalized_fact_retrieval": 9,
+    "Sports Competition/event_order": 9,
+    "Sports Competition/cross_window_count": 9,
+    "Sports Competition/identity_tracking": 9,
+    "Sports Competition/state_attribute_change": 9,
+    "Sports Competition/temporal_boundary": 9
+  },
+  "duplicate_video_capabilities": []
+}

@@ -1,0 +1,32 @@
+type: tool
+name: file_read
+description: >-
+  Read a file from the local filesystem, including images.
+  
+  This tool can read:
+  - Text files (with line numbers)
+  - Images (PNG, JPEG, GIF, BMP, WEBP, TIFF) - returned as visual content
+  - PDF files (page by page)
+  
+  For images, the contents are presented visually as the agent is a multimodal LLM.
+  This is the primary way to initially load an image before using visual reasoning tools.
+  
+  Usage:
+  - The file_path parameter must be an absolute path
+  - For images, the entire image is returned for viewing
+  - You can then use visual tools (crop, zoom, etc.) to examine specific regions
+
+input_schema:
+  type: object
+  properties:
+    file_path:
+      type: string
+      description: Absolute path to the file (text or image)
+    offset:
+      type: integer
+      description: Line offset for text files (not used for images)
+    limit:
+      type: integer
+      description: Number of lines to read for text files (not used for images)
+  required:
+    - file_path

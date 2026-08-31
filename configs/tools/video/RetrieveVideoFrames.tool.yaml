@@ -1,0 +1,160 @@
+type: tool
+name: retrieve_video_frames
+description: >-
+  Retrieve the most relevant video clips based on a text query.
+  
+  This tool searches through clip-level embeddings to find time segments
+  that best match your text description. You MUST call embed_video_frames first
+  with the SAME embedding configuration.
+  
+  Key Features:
+  1. Returns TIME SEGMENTS (e.g., 10s-15s) not individual frames
+  2. Each result represents a clip with temporal context
+  3. Better for finding actions/events that span multiple frames
+  4. Supports two-stage retrieval (context recall + focus rerank), and can be disabled per query
+  
+  Use this tool when:
+  - You need to find specific objects, actions, or events in a video
+  - glance_video showed the video is too long or complex for uniform sampling
+  - You want to locate the exact time segment of something mentioned in the question
+  - You need precise temporal localization
+  
+  Workflow:
+  1. First call embed_video_frames(video_path, start_time, end_time, clip_duration, frames_per_clip, instruction, use_native_video)
+     to embed the segment
+  2. Then call retrieve_video_frames with the SAME embedding parameters + your query
+  3. Use watch_clip() to examine the retrieved clips in detail
+  
+  IMPORTANT: start_time, end_time, clip_duration, frames_per_clip,
+  instruction, and use_native_video should match embed_video_frames settings.
+  If not, retrieval may miss the exact cache entry.
+
+  Strategy controls:
+  - Two-stage retrieval (default): enable_context_focus_retrieval=true
+    Uses a broad context query plus your focus query.
+  - Single-stage retrieval: enable_context_focus_retrieval=false
+    Useful for highly specific identity queries (e.g., exact plate string).
+  - You may provide context_query explicitly, or let the tool auto-generate it.
+  - context_query_weight controls context impact (0.0-0.8, default 0.3).
+  
+  Query Examples:
+  - "red car turning left"
+  - "person crossing the street"
+  - "traffic light changing to green"
+  - "congested intersection with many vehicles"
+  - "motorcycle overtaking a truck"
+  - "pedestrian waiting at crosswalk"
+  
+  Tips:
+  - Be specific and descriptive in your query for better results
+  - Use top_k=10 for focused results, top_k=20 for broader coverage
+  - For fine-grained identity tasks (e.g., exact plate/person/vehicle instance), increase top_k to 20-50
+  - For "first appearance" localization, use smaller clip_duration (e.g., 1-2s) during embedding/retrieval
+  - For strict target matching tasks, consider enable_context_focus_retrieval=false
+  - Set return_images=false to only get timestamps (saves tokens)
+  - After finding relevant clips, use watch_clip to examine them in detail
+
+input_schema:
+  type: object
+  properties:
+    video_path:
+      type: string
+      description: >-
+        Absolute path to the video file.
+        Must be previously embedded with embed_video_frames.
+    query:
+      type: string
+      description: >-
+        Natural language description of what you're looking for.
+        Be specific and descriptive for better retrieval results.
+        Example: "red car turning left at intersection"
+    start_time:
+      type: number
+      description: >-
+        Start time of the embedded segment in seconds (default: 0.0).
+        MUST match the value used in embed_video_frames.
+      default: 0.0
+    end_time:
+      type: number
+      description: >-
+        End time of the embedded segment in seconds (default: -1.0 = video end).
+        MUST match the value used in embed_video_frames.
+      default: -1.0
+    clip_duration:
+      type: number
+      description: >-
+        Clip duration used during embedding in seconds (default: 5.0).
+        MUST match the value used in embed_video_frames.
+      default: 5.0
+    sample_fps:
+      type: number
+      description: >-
+        Optional legacy alias for temporal granularity.
+        If provided, internally maps to clip_duration=1/sample_fps and
+        frames_per_clip=1.
+    frames_per_clip:
+      type: integer
+      description: >-
+        Frames-per-clip value used during embedding (default: 8).
+        SHOULD match embed_video_frames for best cache consistency.
+      default: 8
+    instruction:
+      type: string
+      description: >-
+        Embedding instruction used for query encoding.
+        SHOULD match embed_video_frames instruction for best retrieval quality.
+      default: "Represent the user's input."
+    context_query:
+      type: string
+      description: >-
+        Optional broad scene query used in stage-1 retrieval.
+        If omitted and enable_context_focus_retrieval=true, the tool auto-generates one
+        from query.
+    enable_context_focus_retrieval:
+      type: boolean
+      description: >-
+        Whether to use two-stage retrieval (context recall + focus rerank).
+        Default true. Set false to use only query (single-stage).
+      default: true
+    context_query_weight:
+      type: number
+      description: >-
+        Weight of context query in final score fusion (0.0-0.8).
+        Lower values emphasize focus query; higher values emphasize broad context.
+      default: 0.3
+      minimum: 0.0
+      maximum: 0.8
+    use_native_video:
+      type: boolean
+      description: >-
+        Whether to prefer cache entries built with native video embedding mode.
+        SHOULD match embed_video_frames setting.
+      default: true
+    embedding_batch_size:
+      type: integer
+      description: >-
+        Batch size for embedding API calls when encoding query text (default: 8).
+      default: 8
+    top_k:
+      type: integer
+      description: >-
+        Number of most relevant clips to return (default: 10).
+        Typical values: 5, 10, 20. For fine-grained identity retrieval
+        (e.g., exact plate/person/vehicle instance), prefer 20-50.
+      default: 10
+    target_height:
+      type: integer
+      description: >-
+        Height of returned preview images in pixels (default: 360).
+        Higher values provide more detail but consume more tokens.
+        Typical values: 180, 360, 640
+      default: 360
+    return_images:
+      type: boolean
+      description: >-
+        Whether to return preview frames from each clip (default: true).
+        Set to false to only get timestamps and similarity scores (saves tokens).
+      default: true
+  required:
+    - video_path
+    - query

@@ -1,0 +1,67 @@
+variables:
+  max_tokens: 16384
+
+type: agent
+name: think_with_image_agent
+description: "Visual reasoning sub-agent for fine-grained image analysis."
+max_context_tokens: ${variables.max_tokens}
+max_iterations: 8
+
+system_prompt: ./system-prompt.md
+system_prompt_type: jinja
+tool_call_mode: openai
+
+llm_config:
+  model: "${env.LLM_MODEL}"
+  base_url: "${env.LLM_BASE_URL}"
+  api_key: "${env.LLM_API_KEY}"
+  api_type: openai_chat_completion
+  temperature: ${env.LLM_TEMPERATURE}
+  reasoning_effort: xhigh
+  max_tokens: 16384
+  stream: false
+
+tools:
+  - name: get_image_info
+    yaml_path: ./tools/GetImageInfo.tool.yaml
+    binding: nexsight.image_tools:get_image_info
+  - name: crop_image_region
+    yaml_path: ./tools/CropRegion.tool.yaml
+    binding: nexsight.image_tools:crop_image_region
+  - name: zoom_in_region
+    yaml_path: ./tools/ZoomIn.tool.yaml
+    binding: nexsight.image_tools:zoom_in_region
+  - name: highlight_region
+    yaml_path: ./tools/HighlightRegion.tool.yaml
+    binding: nexsight.image_tools:highlight_region
+  - name: compare_regions
+    yaml_path: ./tools/CompareRegions.tool.yaml
+    binding: nexsight.image_tools:compare_regions
+
+middlewares:
+  - import: nexsight.harness_control_middleware:HarnessControlMiddleware
+    params:
+      force_initial_metadata: false
+      termination_guard: false
+      controlled_artifact_paths: false
+      visual_tools:
+        - get_image_info
+        - crop_image_region
+        - zoom_in_region
+        - highlight_region
+        - compare_regions
+      cacheable_visual_tools:
+        - get_image_info
+        - crop_image_region
+        - zoom_in_region
+        - highlight_region
+        - compare_regions
+      max_model_calls: 6
+      max_tool_calls: 8
+      max_run_seconds: 600
+      evidence_saturation_threshold: 3
+  - import: nexau.archs.main_sub.execution.hooks:LoggingMiddleware
+    params:
+      model_logger: "think_with_image_agent_deepseek_v4"
+      tool_logger: "think_with_image_agent_deepseek_v4_tools"
+      log_model_calls: true

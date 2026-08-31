@@ -1,0 +1,30 @@
+type: tool
+name: get_video_metadata
+description: >-
+  Get metadata and basic information about a video file.
+  
+  This tool extracts fundamental properties of a video without processing
+  all frames. It provides essential information like:
+  - Duration (in seconds and formatted as HH:MM:SS)
+  - Total number of frames
+  - Frame rate (FPS)
+  - Resolution (width x height)
+  - Aspect ratio
+  - Video codec
+  - File size
+  
+  Use this tool FIRST when analyzing a new video to:
+  - Understand the video's basic characteristics
+  - Plan your exploration strategy based on duration and frame count
+  - Determine if the video is suitable for the task
+  
+  This is a lightweight operation that doesn't require reading all frames.
+
+input_schema:
+  type: object
+  properties:
+    video_path:
+      type: string
+      description: Absolute path to the video file (supports mp4, avi, mov, mkv, webm, etc.)
+  required:
+    - video_path

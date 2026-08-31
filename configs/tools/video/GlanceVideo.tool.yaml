@@ -1,0 +1,49 @@
+type: tool
+name: glance_video
+description: >-
+  Sample frames from a video to get a quick visual overview.
+  
+  This tool extracts key frames at regular intervals, allowing you to 
+  visually understand the video content without processing every frame.
+  It's like quickly flipping through a video to see what's happening.
+  
+  Sampling Strategy:
+  - By default, samples at approximately 1 frame per second (1 FPS)
+  - If total samples exceed max_frames, uniformly samples to stay within limit
+  - Each frame is resized to low resolution (default 360p) to minimize tokens
+  
+  Use this tool to:
+  - Get an initial overview of the entire video content
+  - Identify key scenes or moments in the video
+  - Understand the general flow and structure of the video
+  - Locate specific content areas for detailed examination
+  
+  Returns:
+  - Visual frames as images for you to see
+  - Text summary with timestamp information for each frame
+  - Metadata about the sampling process
+  
+  Tips:
+  - Start with default parameters for initial exploration
+  - For long videos (>10 min), consider reducing max_frames to ~50-60
+  - The frame timestamps help you reference specific moments
+
+input_schema:
+  type: object
+  properties:
+    video_path:
+      type: string
+      description: Absolute path to the video file
+    max_frames:
+      type: integer
+      description: >-
+        Maximum number of frames to sample (default 8). 
+        WARNING: Each frame costs ~10k-15k tokens! 
+        Recommended values: 4-8 for short videos, 8-12 for longer ones.
+      default: 8
+    target_height:
+      type: integer
+      description: Target height in pixels for frame resizing. Lower = fewer tokens. (default 360)
+      default: 360
+  required:
+    - video_path

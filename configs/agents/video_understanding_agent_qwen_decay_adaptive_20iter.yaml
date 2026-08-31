@@ -1,0 +1,133 @@
+variables:
+  max_tokens: 192000
+
+type: agent
+name: video_understanding_agent
+max_context_tokens: ${variables.max_tokens}
+max_iterations: 20
+
+# Load system prompt from markdown file with template variables
+system_prompt: ../prompts/system-prompt.md
+system_prompt_type: jinja
+
+# Tool call mode - use openai for structured tool calls
+tool_call_mode: openai
+
+# LLM Configuration - uses environment variables from .env
+llm_config:
+  model: "${env.LLM_MODEL}"
+  base_url: "${env.LLM_BASE_URL}"
+  api_key: "${env.LLM_API_KEY}"
+  temperature: ${env.LLM_TEMPERATURE}
+  max_tokens: ${env.LLM_MAX_TOKENS}
+  stream: false
+  extra_body:
+    extra:
+      chat_template_kwargs:
+        enable_thinking: adaptive
+
+# Video understanding tools
+tools:
+  # Core video exploration tools
+  - name: get_video_metadata
+    yaml_path: ../tools/video/GetVideoMetadata.tool.yaml
+    binding: nexsight.video_tools:get_video_metadata
+    
+  - name: glance_video
+    yaml_path: ../tools/video/GlanceVideo.tool.yaml
+    binding: nexsight.video_tools:glance_video
+  
+  - name: watch_clip
+    yaml_path: ../tools/video/WatchClip.tool.yaml
+    binding: nexsight.video_tools:watch_clip
+  
+  - name: save_frame
+    yaml_path: ../tools/video/SaveFrame.tool.yaml
+    binding: nexsight.video_tools:save_frame
+  
+  # # Video embedding & retrieval tools
+  # - name: embed_video_frames
+  #   yaml_path: ../tools/video/EmbedVideoFrames.tool.yaml
+  #   binding: nexsight.video_tools:embed_video_frames
+  
+  # - name: retrieve_video_frames
+  #   yaml_path: ../tools/video/RetrieveVideoFrames.tool.yaml
+  #   binding: nexsight.video_tools:retrieve_video_frames
+  
+  # - name: clear_video_embedding_cache
+  #   yaml_path: ../tools/video/ClearVideoEmbeddingCache.tool.yaml
+  #   binding: nexsight.video_tools:clear_video_embedding_cache
+  
+  # File tools
+  - name: file_read
+    yaml_path: ../tools/core/Read.tool.yaml
+    binding: nexau.archs.tool.builtin.file_tools.file_read_tool:file_read_tool
+  
+  - name: file_write
+    yaml_path: ../tools/core/Write.tool.yaml
+    binding: nexau.archs.tool.builtin.file_tools.file_write_tool:file_write_tool
+  
+  - name: file_edit
+    yaml_path: ../tools/core/Edit.tool.yaml
+    binding: nexau.archs.tool.builtin.file_tools.file_edit_tool:file_edit_tool
+  
+  - name: grep
+    yaml_path: ../tools/core/Grep.tool.yaml
+    binding: nexau.archs.tool.builtin.file_tools.grep_tool:grep_tool
+  
+  - name: glob
+    yaml_path: ../tools/core/Glob.tool.yaml
+    binding: nexau.archs.tool.builtin.file_tools.glob_tool:glob_tool
+  
+  - name: multiedit
+    yaml_path: ../tools/core/MultiEdit.tool.yaml
+    binding: nexau.archs.tool.builtin.multiedit_tool:multiedit_tool
+  
+  # System tools
+  - name: bash
+    yaml_path: ../tools/core/Bash.tool.yaml
+    binding: nexau.archs.tool.builtin.bash_tool:bash_tool
+  
+  - name: ls
+    yaml_path: ../tools/core/Ls.tool.yaml
+    binding: nexau.archs.tool.builtin.ls_tool:ls_tool
+  
+  # Web tools
+  - name: web_search
+    yaml_path: ../tools/core/WebSearch.tool.yaml
+    binding: nexau.archs.tool.builtin.web_tool:web_search
+  
+  - name: web_read
+    yaml_path: ../tools/core/WebFetch.tool.yaml
+    binding: nexau.archs.tool.builtin.web_tool:web_read
+
+# sub-agents
+sub_agents:
+  - name: think_with_image_agent
+    config_path: ../image_agent/think_with_image_agent_no_tracer.yaml
+
+# MCP Servers for advanced vision capabilities
+mcp_servers:
+  - name: vision_expert_models
+    type: http
+    url: "${env.VISION_MCP_URL}"
+    headers:
+      Content-Type: "application/json"
+      Accept: "text/event-stream"
+    timeout: 600
+
+# Middlewares for enhanced functionality
+middlewares:
+  # Replace historical images with placeholder text before each new request
+  - import: nexsight.history_image_cleanup_middleware:HistoryImageCleanupMiddleware
+    params:
+      enabled: true
+      placeholder: "[history image]"
+      keep_last_tool_image_rounds: 1
+
+  # Logging middleware for debugging
+  - import: nexau.archs.main_sub.execution.hooks:LoggingMiddleware
+    params:
+      model_logger: "video_understanding_agent"
+      tool_logger: "video_understanding_agent_tools"
+      log_model_calls: true

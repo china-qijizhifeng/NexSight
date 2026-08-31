@@ -1,0 +1,55 @@
+type: tool
+name: zoom_in_region
+description: >-
+  Zoom into a specific region of an image with enhanced resolution.
+  
+  This tool first crops a region and then enlarges it, making small details more visible.
+  It's more powerful than simple cropping because it also applies:
+  - High-quality upscaling (LANCZOS resampling)
+  - Sharpness enhancement
+  
+  Use this tool when:
+  - You need to read small or blurry text
+  - You want to examine fine-grained details (patterns, textures, small objects)
+  - The cropped region is still too small to see clearly
+  - You're looking for subtle differences or anomalies
+  
+  The zoom_factor determines how much to enlarge:
+  - 1.5x: Slight magnification for moderately small details
+  - 2.0x: Standard zoom for small text or objects (default)
+  - 3.0x+: Heavy magnification for tiny features
+  
+  Tip: Use this after crop_image_region to progressively narrow your focus.
+
+input_schema:
+  type: object
+  properties:
+    image_path:
+      type: string
+      description: Absolute path to the image file
+    x1:
+      type: number
+      description: Left edge x-coordinate of region to zoom
+    y1:
+      type: number
+      description: Top edge y-coordinate of region to zoom
+    x2:
+      type: number
+      description: Right edge x-coordinate of region to zoom
+    y2:
+      type: number
+      description: Bottom edge y-coordinate of region to zoom
+    zoom_factor:
+      type: number
+      description: Magnification level (e.g., 2.0 = 2x larger). Higher values show more detail but may introduce artifacts
+      default: 2.0
+    normalize:
+      type: boolean
+      description: If true, coordinates are normalized 0-1 values
+      default: false
+  required:
+    - image_path
+    - x1
+    - y1
+    - x2
+    - y2

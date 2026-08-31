@@ -1,0 +1,59 @@
+[project]
+name = "nexsight"
+version = "0.1.0"
+description = "Agentic video understanding and evaluation harness built on NexAU"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "nexau>=0.3.5",
+  "numpy>=2.0",
+  "opencv-python>=4.12.0.88",
+  "pillow>=11.3.0",
+  "python-dotenv>=1.0",
+  "pyyaml>=6.0",
+  "requests>=2.25.0",
+  "tqdm>=4.66",
+  "typing-extensions>=4.12",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.0",
+  "pytest-cov>=4.0",
+  "ruff>=0.8.0",
+]
+viewer = [
+  "streamlit>=1.48.0",
+]
+vision = [
+  "easyocr>=1.7.0",
+  "fastapi>=0.104.0",
+  "mcp>=1.12.3",
+  "torch>=2.0.0",
+  "torchvision>=0.15.0",
+  "uvicorn[standard]>=0.24.0",
+]
+
+[project.scripts]
+nexsight-agent = "nexsight.cli:main"
+nexsight-eval = "nexsight.harness.eval_traffic_open_qa:main"
+nexsight-direct-eval = "nexsight.harness.eval_direct_uniform_frames:main"
+nexsight-oracle-eval = "nexsight.harness.eval_oracle_evidence:main"
+nexsight-validate = "nexsight.validation.layout:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["nexsight*"]
+where = ["."]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+exclude = ["scripts/experiments"]

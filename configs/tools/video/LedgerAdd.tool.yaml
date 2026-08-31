@@ -1,0 +1,28 @@
+type: tool
+name: ledger_add
+description: >-
+  Record ONE observation into your persistent working-memory ledger, then get
+  the full updated ledger back. Video frames you watched are removed from context
+  after each step, so this ledger is your only durable memory of what you have
+  seen. Before adding, review the entries already in the ledger: if what you are
+  about to log is the SAME item you already recorded (the same identity seen
+  again at a nearby moment), do NOT add it again — only log genuinely distinct
+  items or new information. Keeping the ledger free of duplicates is your
+  responsibility.
+input_schema:
+  type: object
+  properties:
+    when:
+      type: string
+      description: Timestamp or time window this observation is from, e.g. "45s" or "120-180s".
+    observation:
+      type: string
+      description: >-
+        One concrete self-contained fact, including distinguishing features
+        (identity, colour, markings, lane/position, direction) so this item can
+        be told apart from similar ones later.
+  required:
+    - when
+    - observation
+  additionalProperties: false
+  $schema: http://json-schema.org/draft-07/schema#

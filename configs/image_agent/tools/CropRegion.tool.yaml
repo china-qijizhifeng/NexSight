@@ -1,0 +1,50 @@
+type: tool
+name: crop_image_region
+description: >-
+  Crop a specific rectangular region from an image for closer inspection.
+  
+  This tool is essential for focusing on specific parts of an image when you need
+  to examine details more carefully. Use this when:
+  - You spot a suspicious or interesting region in the full image
+  - You need to isolate a specific object or area for analysis
+  - The full image is too large and you want to focus on a particular section
+  
+  Coordinates can be specified in absolute pixels or normalized (0-1) values.
+  Normalized coordinates are recommended as they work regardless of image size:
+  - (0, 0) is the top-left corner
+  - (1, 1) is the bottom-right corner
+  - (0.5, 0.5) is the center
+  
+  Strategy tips:
+  - Start with large regions, then progressively narrow down
+  - Use normalized coordinates for flexibility
+  - Combine with zoom_in_region for even closer inspection
+
+input_schema:
+  type: object
+  properties:
+    image_path:
+      type: string
+      description: Absolute path to the image file you want to crop from
+    x1:
+      type: number
+      description: Left edge x-coordinate (or 0-1 if normalize=true)
+    y1:
+      type: number
+      description: Top edge y-coordinate (or 0-1 if normalize=true)
+    x2:
+      type: number
+      description: Right edge x-coordinate (or 0-1 if normalize=true)
+    y2:
+      type: number
+      description: Bottom edge y-coordinate (or 0-1 if normalize=true)
+    normalize:
+      type: boolean
+      description: If true, coordinates are normalized 0-1 values. If false, they are absolute pixels
+      default: false
+  required:
+    - image_path
+    - x1
+    - y1
+    - x2
+    - y2

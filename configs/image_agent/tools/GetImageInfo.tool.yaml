@@ -1,0 +1,33 @@
+type: tool
+name: get_image_info
+description: >-
+  Get metadata and basic information about an image without loading its full visual content.
+  
+  This is a lightweight tool that provides:
+  - Image dimensions (width x height)
+  - File format (JPEG, PNG, etc.)
+  - File size in bytes
+  - Aspect ratio
+  - Color mode (RGB, RGBA, grayscale, etc.)
+  
+  Use this tool FIRST when you encounter a new image to:
+  - Understand the image's basic properties before planning your strategy
+  - Determine if the image is very large (requiring more focused crops)
+  - Check the aspect ratio to inform your cropping strategy
+  - Verify the image format and mode
+  
+  This is especially useful for:
+  - Planning a systematic scanning strategy for large images
+  - Deciding on appropriate crop sizes
+  - Understanding image characteristics before detailed analysis
+  
+  Pro tip: Always call this first to orient yourself before using visual tools.
+
+input_schema:
+  type: object
+  properties:
+    image_path:
+      type: string
+      description: Absolute path to the image file
+  required:
+    - image_path

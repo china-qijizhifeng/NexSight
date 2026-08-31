@@ -1,0 +1,109 @@
+type: tool
+name: embed_video_frames
+description: >-
+  Embed video clips for semantic retrieval (clip-level, Qwen3-VL embedding aware).
+  
+  This tool allows you to SELECTIVELY embed specific time ranges of a video.
+  Each clip within the segment is represented by a single embedding vector that
+  captures temporal information from multiple frames.
+  
+  Key Features:
+  1. SELECTIVE: Only embed the segment you're interested in (saves compute)
+  2. CLIP-LEVEL: Each clip (e.g., 5 seconds) → 1 embedding (not per-frame)
+  3. TEMPORAL: Multiple frames per clip capture motion/action information
+  4. NATIVE VIDEO FIRST: Tries native video embedding first, then falls back to image-mosaic if needed
+  5. INSTRUCTION-AWARE: Supports retrieval-specific instruction prompts for better embedding quality
+  
+  Recommended Workflow:
+  1. Use glance_video to get a quick overview of the video
+  2. Identify interesting time ranges based on the overview
+  3. Choose temporal granularity (clip_duration, frames_per_clip) based on task, then call embed_video_frames
+  4. Use retrieve_video_frames to find relevant clips by text query
+  5. Use watch_clip to examine the retrieved clips in detail
+  
+  Use this tool when:
+  - glance_video doesn't provide enough detail to answer the question
+  - You need to find specific moments/objects/events in a long video
+  - The question requires precise temporal localization
+  - You want to focus on specific time segments rather than the entire video
+  
+  Note:
+  - Embeddings are cached in memory per video segment
+  - Re-embedding the same segment is instant (uses cache) unless force_recompute=True
+  - Maximum 120 clips will be embedded per call to limit API calls
+  - IMPORTANT: Remember start_time, end_time, clip_duration, frames_per_clip,
+    instruction, and use_native_video - retrieval should use the same values
+  - Granularity guidance:
+    * first-appearance / precise localization: clip_duration=1-2s (higher recall, more clips)
+    * action/event understanding: clip_duration=3-5s (balanced)
+    * broad summarization: clip_duration=5-10s (faster, coarser)
+  - Legacy compatibility: sample_fps is supported and mapped to
+    clip_duration=1/sample_fps with frames_per_clip=1
+
+input_schema:
+  type: object
+  properties:
+    video_path:
+      type: string
+      description: Absolute path to the video file to embed
+    start_time:
+      type: number
+      description: >-
+        Start time of segment to embed in seconds (default: 0.0 = video start).
+        Set this to focus on specific parts of the video.
+        Example: 30.0 to start embedding from 30 seconds into the video.
+      default: 0.0
+    end_time:
+      type: number
+      description: >-
+        End time of segment to embed in seconds (default: -1.0 = video end).
+        Set this to limit the embedding range.
+        Example: 120.0 to embed only the first 2 minutes.
+      default: -1.0
+    clip_duration:
+      type: number
+      description: >-
+        Duration of each clip in seconds (default: 5.0).
+        Shorter clips (2-3s) = finer temporal resolution, more embeddings.
+        Longer clips (10s) = coarser resolution, fewer embeddings.
+        Recommended: 5s for general use, 2-3s for action-dense videos.
+      default: 5.0
+    sample_fps:
+      type: number
+      description: >-
+        Optional legacy alias for temporal granularity.
+        If provided, internally maps to clip_duration=1/sample_fps and
+        frames_per_clip=1. Example: sample_fps=2.0 means one clip every 0.5s.
+    frames_per_clip:
+      type: integer
+      description: >-
+        Number of frames to sample per clip (default: 8).
+        Used for temporal coverage inside each clip.
+      default: 8
+    instruction:
+      type: string
+      description: >-
+        Optional embedding instruction. Defaults to "Represent the user's input.".
+        Use a task-specific instruction for better retrieval quality.
+      default: "Represent the user's input."
+    use_native_video:
+      type: boolean
+      description: >-
+        Whether to use native video embedding payloads first (default: true).
+        If the backend does not support video embedding, it automatically falls
+        back to image-mosaic embedding.
+      default: true
+    embedding_batch_size:
+      type: integer
+      description: >-
+        Number of clip embedding requests to process per batch (default: 8).
+        Higher values improve throughput but may increase backend load.
+      default: 8
+    force_recompute:
+      type: boolean
+      description: >-
+        If true, recompute embeddings even if already cached (default: false).
+        Use when you want to re-embed with different settings.
+      default: false
+  required:
+    - video_path

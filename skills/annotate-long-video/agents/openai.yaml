@@ -1,0 +1,4 @@
+interface:
+  display_name: "Long Video Fine-Grained Annotation"
+  short_description: "Create traceable fine-grained long-video QA annotations"
+  default_prompt: "Use $annotate-long-video to create and verify evidence-grounded fine-grained QA annotations for long videos."

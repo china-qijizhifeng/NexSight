@@ -1,0 +1,70 @@
+type: tool
+name: save_frame
+description: >-
+  Save a frame from a video to disk as an image file.
+  
+  This tool is essential for using MCP vision tools (OCR, object detection) which require
+  file paths rather than base64-encoded images. Use this tool when you need to:
+    - Extract a frame for OCR text extraction
+    - Extract a frame for object detection
+    - Extract a frame for ReID / target re-identification
+    - Save a specific moment from the video for detailed analysis
+  
+  Workflow:
+  1. Use glance_video or watch_clip to identify interesting frames
+  2. If the target category is known but the time range is broad, consider `run_video_object_detect_timeline` first to get candidate timestamps and boxes
+  3. Note the timestamp of the frame you want to analyze
+  4. Use save_frame to save that frame to disk
+  5. Use the saved file path with MCP tools (run_ocr_model, run_object_detect_model, run_reid_match_model, run_reid_search_model)
+  
+  Plate-Tracking Workflow:
+    - For license plate searches, first call get_video_metadata to get the video duration
+    - Prefer run_video_ocr_timeline(video_path=..., sampling_fps=0.2) for the initial full-video OCR sweep; the Harness may lower the effective FPS on long videos to enforce its per-call frame budget
+    - Do not counteract a Harness-lowered whole-video sampling rate; refine candidate intervals with watch_clip, save_frame, and run_ocr_model instead
+    - Use OCR hits from run_video_ocr_timeline to choose candidate time windows for watch_clip
+    - Once you have a candidate timestamp, use save_frame to export the key frame
+    - Then use run_ocr_model on that saved frame for single-frame close reading and final confirmation
+    - Once OCR finds a candidate plate, resample nearby timestamps more densely to locate the earliest confirmed frame
+  
+  Output Path Guidelines:
+  - Normally omit `output_path`; the evaluation Harness assigns a unique path
+    under the fixed shared artifact root for this run and question.
+  - If a non-Harness caller explicitly requires a path, it must be on shared storage.
+  - PNG format is recommended for best quality
+  - JPEG format is smaller but may have compression artifacts
+  - ⚠️  DO NOT use /tmp/ as it's not shared between machines
+  
+  Frame Processing:
+  - By default, save_frame keeps the full frame (center-crop keep ratio 1.0)
+  - If target_height is not specified, the frame is saved at its native resolution
+  - Specify target_height to resize the frame (useful for large videos)
+  - For MCP tools, leaving target_height unspecified usually preserves the most detail
+
+input_schema:
+  type: object
+  properties:
+    video_path:
+      type: string
+      description: Absolute path to the video file
+    timestamp:
+      type: number
+      description: >-
+        Time in seconds (decimal allowed) to extract the frame from.
+        Example: 45.5 for 45.5 seconds into the video.
+        You can reference timestamps from glance_video or watch_clip output.
+    output_path:
+      type: string
+      description: >-
+        Optional absolute shared-storage path. In benchmark runs, omit this
+        parameter: Harness rewrites it to a unique question-scoped path under
+        artifact_root. Never use /tmp or a user-specific hard-coded directory.
+    target_height:
+      type: integer
+      description: >-
+        Optional target height in pixels for resizing after optional center crop.
+        If not specified, frame is saved at its native resolution.
+        Use this to reduce file size for very large videos.
+        Recommended: Leave unspecified for best quality with MCP tools.
+  required:
+    - video_path
+    - timestamp

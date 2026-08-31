@@ -1,0 +1,40 @@
+variables:
+  max_context_tokens_limit: 32000
+
+type: agent
+name: video_understanding_agent
+description: "Minimal Nex N2 tool-loop connectivity smoke agent."
+max_context_tokens: ${variables.max_context_tokens_limit}
+max_iterations: 10
+system_prompt: "You are testing a video-agent tool loop. First call get_video_metadata for the video path. Record its exact resolution with ledger_add. Then call ledger_read. Finally return only the resolution inside <answer>...</answer>. Do not call any other tool."
+system_prompt_type: jinja
+tool_call_mode: openai
+
+llm_config:
+  model: "${env.LLM_MODEL}"
+  base_url: "${env.LLM_BASE_URL}"
+  api_key: "${env.LLM_API_KEY}"
+  api_type: openai_responses
+  temperature: ${env.LLM_TEMPERATURE}
+  reasoning_effort: high
+  max_tokens: 8192
+  stream: false
+
+tools:
+  - name: ledger_add
+    yaml_path: ../tools/video/LedgerAdd.tool.yaml
+    binding: nexsight.ledger_tools:ledger_add
+  - name: ledger_read
+    yaml_path: ../tools/video/LedgerRead.tool.yaml
+    binding: nexsight.ledger_tools:ledger_read
+  - name: get_video_metadata
+    yaml_path: ../tools/video/GetVideoMetadata.tool.yaml
+    binding: nexsight.video_tools:get_video_metadata
+
+middlewares:
+  - import: nexsight.ledger_reset_middleware:LedgerResetMiddleware
+  - import: nexau.archs.main_sub.execution.hooks:LoggingMiddleware
+    params:
+      model_logger: "video_understanding_agent_nex_n2_toolloop_smoke"
+      tool_logger: "video_understanding_agent_nex_n2_toolloop_smoke_tools"
+      log_model_calls: true

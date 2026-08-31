@@ -1,0 +1,65 @@
+type: tool
+name: clear_video_embedding_cache
+description: >-
+  Clear the video clip embedding cache to free memory.
+  
+  This tool clears cached clip embeddings from memory. Use when:
+  - You're done analyzing a video segment and want to free memory
+  - You want to re-embed a segment with different clip_duration
+  - You want to embed a different time range of the same video
+  - You're switching to analyze a different video and memory is limited
+  
+  Clearing Modes:
+  1. No parameters: Clears ALL cached embeddings for all videos
+  2. Only video_path: Clears all segments for that specific video
+  3. video_path + start_time + end_time + clip_duration:
+     Clears all cache variants for that segment
+  4. Add frames_per_clip + use_native_video (optionally instruction):
+     Clears only that exact embedding configuration
+  
+  Note:
+  - After clearing the cache, you'll need to call embed_video_frames again
+    before using retrieve_video_frames on that video/segment
+  - If video_path is not provided, ALL cached embeddings will be cleared
+  - Segment-level clearing requires video_path, start_time, end_time, and clip_duration
+
+input_schema:
+  type: object
+  properties:
+    video_path:
+      type: string
+      description: >-
+        Optional. Absolute path to a specific video to clear from cache.
+        If provided: clears all segments for that video (unless start_time, end_time, clip_duration are also provided).
+        If not provided: clears ALL cached video embeddings.
+    start_time:
+      type: number
+      description: >-
+        Optional. Start time of the specific segment to clear.
+        Requires video_path, end_time, and clip_duration to be set.
+    end_time:
+      type: number
+      description: >-
+        Optional. End time of the specific segment to clear.
+        Requires video_path, start_time, and clip_duration to be set.
+    clip_duration:
+      type: number
+      description: >-
+        Optional. Clip duration of the specific segment to clear.
+        Requires video_path, start_time, and end_time to be set.
+    frames_per_clip:
+      type: integer
+      description: >-
+        Optional. When provided together with use_native_video, clear only the
+        exact embedding cache entry matching this frames_per_clip value.
+    instruction:
+      type: string
+      description: >-
+        Optional. Used with exact-match clearing to target entries created with
+        a specific embedding instruction.
+    use_native_video:
+      type: boolean
+      description: >-
+        Optional. When provided together with frames_per_clip, clear only the
+        exact cache entry for this native-video mode.
+  required: []

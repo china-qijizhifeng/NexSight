@@ -1,0 +1,64 @@
+variables:
+  max_tokens: 16384
+
+type: agent
+name: think_with_image_agent
+description: "Visual reasoning sub-agent for fine-grained image analysis. Provides region cropping, zooming, highlighting, and comparison tools to identify details, text, objects, and spatial relationships in video frames."
+max_context_tokens: ${variables.max_tokens}
+max_iterations: 20
+
+# Load system prompt from markdown file with template variables
+system_prompt: ./system-prompt.md
+system_prompt_type: jinja
+
+# Tool call mode - use openai for structured tool calls
+tool_call_mode: openai
+
+# LLM Configuration - uses environment variables from .env
+llm_config:
+  model: "${env.LLM_MODEL}"
+  base_url: "${env.LLM_BASE_URL}"
+  api_key: "${env.LLM_API_KEY}"
+  temperature: ${env.LLM_TEMPERATURE}
+  max_tokens: 16384
+  stream: false
+  extra_body:
+    chat_template_kwargs:
+      enable_thinking: true
+
+# Visual reasoning tools inspired by DeepEyes
+tools:
+  # Core visual exploration tools
+  - name: get_image_info
+    yaml_path: ./tools/GetImageInfo.tool.yaml
+    binding: nexsight.image_tools:get_image_info
+    
+  - name: crop_image_region
+    yaml_path: ./tools/CropRegion.tool.yaml
+    binding: nexsight.image_tools:crop_image_region
+    
+  - name: zoom_in_region
+    yaml_path: ./tools/ZoomIn.tool.yaml
+    binding: nexsight.image_tools:zoom_in_region
+    
+  - name: highlight_region
+    yaml_path: ./tools/HighlightRegion.tool.yaml
+    binding: nexsight.image_tools:highlight_region
+    
+  - name: compare_regions
+    yaml_path: ./tools/CompareRegions.tool.yaml
+    binding: nexsight.image_tools:compare_regions
+
+# Optional: Add file reading capability for loading images
+  - name: file_read
+    yaml_path: ./tools/Read.tool.yaml
+    binding: nexau.archs.tool.builtin.file_tools.file_read_tool:file_read_tool
+
+# Middlewares for enhanced functionality
+middlewares:
+  # Logging middleware for debugging
+  - import: nexau.archs.main_sub.execution.hooks:LoggingMiddleware
+    params:
+      model_logger: "think_with_image_agent"
+      tool_logger: "think_with_image_agent_tools"
+      log_model_calls: true

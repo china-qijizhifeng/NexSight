@@ -1,0 +1,4315 @@
+{
+  "schema_version": "1.0",
+  "run_type": "annotation_validation",
+  "created_at": "2026-08-26T17:58:10.457698+00:00",
+  "stage": "accepted",
+  "selection_path": "legacy://NexVideoAgent/examples/video_understanding_agent/annotations/videomme_long_finegrained_v2_core270_naturalized_20260824/final_bundle_270/selection_final.jsonl",
+  "selection_sha256": "1da9a18664a86dca2a2c1696ce889ade228efd051c5991309b5acdda39427ae7",
+  "annotations_path": "legacy://NexVideoAgent/examples/video_understanding_agent/annotations/videomme_long_finegrained_v2_core270_naturalized_20260824/final_bundle_270/accepted_annotations.jsonl",
+  "annotations_sha256": "56c879886433dd84342abddb3fce9a4cb67078ca6565ec19270d66918e55ce0b",
+  "artifact_root": "legacy://NexVideoAgent/examples/video_understanding_agent/annotations/videomme_long_finegrained_v2_core270_naturalized_20260824/final_bundle_270",
+  "record_count": 270,
+  "video_count": 111,
+  "per_video": {
+    "602": 2,
+    "609": 2,
+    "615": 2,
+    "616": 3,
+    "624": 3,
+    "626": 3,
+    "627": 2,
+    "632": 3,
+    "634": 3,
+    "646": 3,
+    "647": 2,
+    "650": 3,
+    "654": 3,
+    "657": 2,
+    "658": 3,
+    "661": 1,
+    "666": 2,
+    "672": 3,
+    "678": 3,
+    "682": 3,
+    "686": 2,
+    "690": 1,
+    "692": 3,
+    "694": 1,
+    "695": 3,
+    "696": 2,
+    "699": 3,
+    "700": 3,
+    "701": 3,
+    "702": 3,
+    "703": 3,
+    "705": 3,
+    "708": 2,
+    "710": 2,
+    "711": 2,
+    "716": 3,
+    "718": 3,
+    "719": 2,
+    "721": 2,
+    "722": 2,
+    "724": 3,
+    "726": 1,
+    "728": 3,
+    "730": 2,
+    "731": 3,
+    "732": 3,
+    "736": 3,
+    "740": 1,
+    "742": 1,
+    "743": 3,
+    "749": 3,
+    "750": 2,
+    "754": 3,
+    "757": 3,
+    "758": 3,
+    "759": 3,
+    "760": 3,
+    "763": 3,
+    "765": 3,
+    "768": 3,
+    "769": 2,
+    "770": 2,
+    "772": 1,
+    "775": 2,
+    "778": 1,
+    "780": 3,
+    "782": 3,
+    "784": 1,
+    "785": 3,
+    "787": 3,
+    "788": 3,
+    "789": 3,
+    "791": 2,
+    "793": 3,
+    "795": 2,
+    "797": 3,
+    "800": 3,
+    "801": 3,
+    "803": 2,
+    "806": 3,
+    "807": 3,
+    "808": 3,
+    "809": 3,
+    "812": 1,
+    "813": 2,
+    "815": 2,
+    "816": 2,
+    "817": 1,
+    "824": 3,
+    "827": 3,
+    "829": 3,
+    "832": 3,
+    "835": 3,
+    "840": 1,
+    "844": 3,
+    "845": 3,
+    "846": 3,
+    "851": 3,
+    "852": 3,
+    "857": 3,
+    "860": 2,
+    "861": 3,
+    "864": 3,
+    "870": 1,
+    "875": 1,
+    "876": 1,
+    "880": 2,
+    "883": 2,
+    "884": 1,
+    "887": 2,
+    "890": 2
+  },
+  "task_counts": {
+    "attribute_change": 8,
+    "cross_window_count": 45,
+    "event_order": 45,
+    "identity_tracking": 45,
+    "sparse_ocr": 8,
+    "state_change": 37,
+    "temporal_boundary": 45,
+    "unlocalized_fact_retrieval": 37
+  },
+  "error_count": 403,
+  "warning_count": 0,
+  "valid": false,
+  "dataset_issues": [],
+  "items": [
+    {
+      "item_id": "vmmv2_artistic_performance_boundary_01",
+      "video_id": "789",
+      "line_no": 1,
+      "answer_signature": "2570.234",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 78.0s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_boundary_02",
+      "video_id": "785",
+      "line_no": 2,
+      "answer_signature": "2421.32",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 39.0s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_boundary_03",
+      "video_id": "795",
+      "line_no": 3,
+      "answer_signature": "\"00:41:15\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "temporal_unit",
+          "message": "Temporal answers must use seconds"
+        },
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_boundary_04",
+      "video_id": "806",
+      "line_no": 4,
+      "answer_signature": "2370.0",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_boundary_05",
+      "video_id": "784",
+      "line_no": 5,
+      "answer_signature": "2580.199",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_boundary_06",
+      "video_id": "787",
+      "line_no": 6,
+      "answer_signature": "\"00:45:49\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "temporal_unit",
+          "message": "Temporal answers must use seconds"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_boundary_07",
+      "video_id": "788",
+      "line_no": 7,
+      "answer_signature": "3015.0",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_boundary_08",
+      "video_id": "816",
+      "line_no": 8,
+      "answer_signature": "1815.0",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_boundary_09",
+      "video_id": "809",
+      "line_no": 9,
+      "answer_signature": "128.076",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_count_01",
+      "video_id": "812",
+      "line_no": 10,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_count_02",
+      "video_id": "797",
+      "line_no": 11,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_count_03",
+      "video_id": "791",
+      "line_no": 12,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_count_04",
+      "video_id": "808",
+      "line_no": 13,
+      "answer_signature": "4",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 4 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_count_05",
+      "video_id": "813",
+      "line_no": 14,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_count_06",
+      "video_id": "806",
+      "line_no": 15,
+      "answer_signature": "5",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 5 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_count_07",
+      "video_id": "801",
+      "line_no": 16,
+      "answer_signature": "5",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 5 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_count_08",
+      "video_id": "793",
+      "line_no": 17,
+      "answer_signature": "4",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 4 but counted_event evidence is 3"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_count_09",
+      "video_id": "785",
+      "line_no": 18,
+      "answer_signature": "3",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_fact_01",
+      "video_id": "815",
+      "line_no": 19,
+      "answer_signature": "\"ALEGRÍA\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_fact_02",
+      "video_id": "793",
+      "line_no": 20,
+      "answer_signature": "\"DYNAMO ROPE THROUGH BODY\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_fact_03",
+      "video_id": "808",
+      "line_no": 21,
+      "answer_signature": "\"Talent SHOW\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_fact_04",
+      "video_id": "803",
+      "line_no": 22,
+      "answer_signature": "\"Making a promise you must then keep\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_fact_05",
+      "video_id": "797",
+      "line_no": 23,
+      "answer_signature": "\"FEEL\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 39.6s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_fact_06",
+      "video_id": "789",
+      "line_no": 24,
+      "answer_signature": "\"00:39:39\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_fact_07",
+      "video_id": "817",
+      "line_no": 25,
+      "answer_signature": "\"It is lowered to the stage floor, stretched in a low curve across the front of the group.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 21.4s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_fact_08",
+      "video_id": "788",
+      "line_no": 26,
+      "answer_signature": "\"a group of trolls\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_fact_09",
+      "video_id": "782",
+      "line_no": 27,
+      "answer_signature": "\"The New York State Council on the Arts and the New York City Department of Cultural Affairs\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_identity_01",
+      "video_id": "800",
+      "line_no": 28,
+      "answer_signature": "\"MONARCHS\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_identity_02",
+      "video_id": "808",
+      "line_no": 29,
+      "answer_signature": "\"panelist\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_identity_03",
+      "video_id": "782",
+      "line_no": 30,
+      "answer_signature": "\"He hugs the gray-haired man.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_identity_04",
+      "video_id": "787",
+      "line_no": 31,
+      "answer_signature": "\"singing\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_identity_05",
+      "video_id": "815",
+      "line_no": 32,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_identity_06",
+      "video_id": "801",
+      "line_no": 33,
+      "answer_signature": "\"Joe Lycett\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_identity_07",
+      "video_id": "795",
+      "line_no": 34,
+      "answer_signature": "\"He bends the thin white rod.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 62.9s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_identity_08",
+      "video_id": "807",
+      "line_no": 35,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_identity_09",
+      "video_id": "809",
+      "line_no": 36,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_order_01",
+      "video_id": "807",
+      "line_no": 37,
+      "answer_signature": "[\"The program introduces \\\"SAY YES TO THE DRESS\\\" with the presenters holding the segment card.\", \"It cuts to bridal-shop footage, including a featured white wedding gown being modeled.\", \"It then transitions to a title card introducing \\\"Category Eight: Dealer's Choice.\\\"\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 100.1s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_order_02",
+      "video_id": "789",
+      "line_no": 38,
+      "answer_signature": "[\"00:28:46-00:28:54 — Several costumed figures gather in a dark masonry setting, with a central man engaging a hooded figure while others stand nearby.\", \"00:29:38-00:29:42 — At the exterior stone wall, an older robed man, a tall cloaked man, and a young woman are together. The tall man moves away, leaving the older man and woman, and the older man gestures or points.\", \"00:29:43-00:31:27 — The wall action is interrupted by an interview cutaway and a monochrome close-up of a man and a braided woman facing one another.\", \"00:32:40-00:32:48 — The sequence reaches a direct exchange on the stone steps: a dark-clad man faces the young woman, gestures with an open hand, and the shot cuts to her responding face-to-face.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_order_03",
+      "video_id": "787",
+      "line_no": 39,
+      "answer_signature": "[\"The performer sits at the side of the stage.\", \"While seated, they gesture outward with their arms and hands.\", \"They bring one hand toward their face and begin leaning forward.\", \"They lower their body into a crouched or kneeling position with their head lowered.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 90.4s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_order_04",
+      "video_id": "785",
+      "line_no": 40,
+      "answer_signature": "[\"While they are at the draped table, the younger woman in black makes a reach or gesture toward the older woman’s shoulder-side.\", \"Later, with both women standing and facing each other, the older woman in green reaches toward and touches the younger woman’s shoulder.\", \"Afterward, the younger woman extends a hand toward the older woman; the older woman reaches back, their hands meet, and they remain holding hands.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_order_05",
+      "video_id": "813",
+      "line_no": 41,
+      "answer_signature": "[\"C\", \"A\", \"B\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_order_06",
+      "video_id": "803",
+      "line_no": 42,
+      "answer_signature": "[\"Around 00:37:35, the woman with glasses holds a white paper or envelope sealed with a red wax seal.\", \"Around 00:39:46, she displays a circular sign reading \\\"Making a promise you must then keep.\\\"\", \"Around 00:42:54, she is shown holding a large blue shovel-like prop.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_order_07",
+      "video_id": "800",
+      "line_no": 43,
+      "answer_signature": "[\"Several red-backed cards are shown face down in a horizontal row.\", \"The cards are gathered and handled as a packet, with a card turned face up.\", \"The cards are spread broadly face up.\", \"The spread is gathered and squared back into a packet.\", \"The red-backed cards are then handled in small face-down piles while face-up marker cards, including the ace of clubs and later the three of diamonds, are displayed.\", \"Several face-up cards are finally shown staggered and overlapping as a packet.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_order_08",
+      "video_id": "793",
+      "line_no": 44,
+      "answer_signature": "[\"The sequence opens with illustrated views of a small house, including a frontal exterior view.\", \"It cuts to the live stage, where the performer in red stands beside and interacts with the physical house-shaped cabinet.\", \"The presentation returns to animation in a side/cutaway view, showing a crouching figure and highlighted hand action around the lower part of the house-cabinet.\", \"Live shots briefly reprise the performer continuing the action beside the cabinet, followed by further illustrated close-ups of the figure's lower-level interaction.\", \"The animation widens back to a full view of the house, then transitions to a wide live stage shot with the performer beside the physical house-and-cabinet prop.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 39.3s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_order_09",
+      "video_id": "788",
+      "line_no": 45,
+      "answer_signature": "[\"The ensemble begins dispersed across the stage in paired movement groupings.\", \"It transitions into a looser, broader arrangement of small groups and staggered lines across the main stage.\", \"Later, the performers organize into broad horizontal rows distributed across the staircase levels.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_state_01",
+      "video_id": "807",
+      "line_no": 46,
+      "answer_signature": "\"SHOWS ABOUT RICH PEOPLE\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_state_02",
+      "video_id": "800",
+      "line_no": 47,
+      "answer_signature": "\"The 13 clubs, initially arranged in rank order from ace through king as a curved spread, are gathered/removed so that the later display leaves the 3 of clubs isolated by itself.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_state_03",
+      "video_id": "791",
+      "line_no": 48,
+      "answer_signature": "\"The black blindfold covering the girl's eyes is removed, leaving her eyes uncovered.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 14.4s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_state_04",
+      "video_id": "816",
+      "line_no": 49,
+      "answer_signature": "\"During the elevated routine, the red-and-blue lion is upright and positioned on the tall poles; in its later pavement appearance, it is grounded at street level in a low crouching/lying pose.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_state_05",
+      "video_id": "809",
+      "line_no": 50,
+      "answer_signature": "[\"RUNNING IN WHEEL — 55\", \"MILK — 49\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_state_06",
+      "video_id": "806",
+      "line_no": 51,
+      "answer_signature": "\"a large pyramid\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_state_07",
+      "video_id": "801",
+      "line_no": 52,
+      "answer_signature": "\"She changes from a pink patterned top under a black cardigan to the same pink top under a dark navy/black outdoor jacket.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_state_08",
+      "video_id": "797",
+      "line_no": 53,
+      "answer_signature": "\"Both hands clasped or folded together at chest level\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_artistic_performance_state_09",
+      "video_id": "782",
+      "line_no": 54,
+      "answer_signature": "\"The wording changes from “AMERICAN THEATRE WING” to “The New York State Council on the Arts” on the closing funding card.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_boundary_01",
+      "video_id": "695",
+      "line_no": 55,
+      "answer_signature": "1807.5",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_boundary_02",
+      "video_id": "728",
+      "line_no": 56,
+      "answer_signature": "1093.348",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_boundary_03",
+      "video_id": "696",
+      "line_no": 57,
+      "answer_signature": "1479.54",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_boundary_04",
+      "video_id": "700",
+      "line_no": 58,
+      "answer_signature": "1681.525",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 70.6s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_boundary_05",
+      "video_id": "705",
+      "line_no": 59,
+      "answer_signature": "1379.077",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_boundary_06",
+      "video_id": "730",
+      "line_no": 60,
+      "answer_signature": "451.0",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_boundary_07",
+      "video_id": "699",
+      "line_no": 61,
+      "answer_signature": "419.313",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 74.2s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_boundary_08",
+      "video_id": "716",
+      "line_no": 62,
+      "answer_signature": "2125.712",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_boundary_09",
+      "video_id": "719",
+      "line_no": 63,
+      "answer_signature": "2938.312",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_count_01",
+      "video_id": "730",
+      "line_no": 64,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 76.5s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_count_02",
+      "video_id": "722",
+      "line_no": 65,
+      "answer_signature": "4",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_count_03",
+      "video_id": "728",
+      "line_no": 66,
+      "answer_signature": "8",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_count_04",
+      "video_id": "721",
+      "line_no": 67,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_count_05",
+      "video_id": "703",
+      "line_no": 68,
+      "answer_signature": "5",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 5 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_count_06",
+      "video_id": "702",
+      "line_no": 69,
+      "answer_signature": "1",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 1 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_count_07",
+      "video_id": "699",
+      "line_no": 70,
+      "answer_signature": "4",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 4 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_count_08",
+      "video_id": "700",
+      "line_no": 71,
+      "answer_signature": "3",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 3 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_count_09",
+      "video_id": "718",
+      "line_no": 72,
+      "answer_signature": "3",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_fact_01",
+      "video_id": "716",
+      "line_no": 73,
+      "answer_signature": "\"THE LIVES OF THE AMISH\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_fact_02",
+      "video_id": "695",
+      "line_no": 74,
+      "answer_signature": "\"MERRY CHRISTMAS\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_fact_03",
+      "video_id": "703",
+      "line_no": 75,
+      "answer_signature": "\"You're in danger\\ntrust no one\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_fact_04",
+      "video_id": "718",
+      "line_no": 76,
+      "answer_signature": "\"BRAZIL\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_fact_05",
+      "video_id": "724",
+      "line_no": 77,
+      "answer_signature": "\"Family mourns son's death before realizing it was a stranger\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_fact_06",
+      "video_id": "710",
+      "line_no": 78,
+      "answer_signature": "\"I thank thee for having created me...\\nfor having made me a Catholic.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_fact_07",
+      "video_id": "726",
+      "line_no": 79,
+      "answer_signature": "[\"MUSEUMS OF HISTORY, NSW\", \"STATE LIBRARY OF VICTORIA\", \"SYDNEY UNIVERSITY\"]",
+      "issues": []
+    },
+    {
+      "item_id": "vmmv2_film_television_fact_08",
+      "video_id": "701",
+      "line_no": 80,
+      "answer_signature": "\"SUITS\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_fact_09",
+      "video_id": "692",
+      "line_no": 81,
+      "answer_signature": "\"Credits - part 3\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 80.4s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_identity_01",
+      "video_id": "708",
+      "line_no": 82,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_identity_02",
+      "video_id": "705",
+      "line_no": 83,
+      "answer_signature": "\"She later has a conversation with a blonde woman in a white coat.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_identity_03",
+      "video_id": "695",
+      "line_no": 84,
+      "answer_signature": "\"Harley Quinn\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_identity_04",
+      "video_id": "728",
+      "line_no": 85,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_identity_05",
+      "video_id": "711",
+      "line_no": 86,
+      "answer_signature": "\"A rectangular card bearing a red plus sign\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_identity_06",
+      "video_id": "701",
+      "line_no": 87,
+      "answer_signature": "\"He is seated in a dimly lit room, wearing a dark suit and tie and holding a tumbler.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_identity_07",
+      "video_id": "721",
+      "line_no": 88,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_identity_08",
+      "video_id": "700",
+      "line_no": 89,
+      "answer_signature": "\"The cat falls off the narrow yellow walkway into the gorge.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_identity_09",
+      "video_id": "692",
+      "line_no": 90,
+      "answer_signature": "\"the red stick figure\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_order_01",
+      "video_id": "724",
+      "line_no": 91,
+      "answer_signature": "[\"B\", \"C\", \"A\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 116.0s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_order_02",
+      "video_id": "702",
+      "line_no": 92,
+      "answer_signature": "[\"He walks through the indoor school corridors.\", \"At a row of yellow lockers, he stops and interacts with a female student.\", \"Later indoors, he sits beside a different young woman in a leopard-print coat, facing her while handling a purple rectangular item.\", \"In the later outdoor sequence, he ends up lying on the grass while several men surround and menace him; one presses a foot against his upper body.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_order_03",
+      "video_id": "701",
+      "line_no": 93,
+      "answer_signature": "[\"He comes in through the doorway beneath the EXIT sign.\", \"He walks toward the seated bald man and stops in front of him.\", \"He remains standing and engages the man in conversation; later, both men are standing together at the counter.\", \"In the later office exchange, he is seated with a woman, raises and displays a lit smartphone, then stands and continues talking with her.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_order_04",
+      "video_id": "696",
+      "line_no": 94,
+      "answer_signature": "[\"Around 00:09:10–00:09:17, the purple-hooded figure is stationed at the console, reaching toward or manipulating its controls while the monitor is active.\", \"Later, the figure appears as part of the larger group of combatants and is shown alongside the magenta-haired fighter.\", \"By around 00:27:57–00:28:04, the figure has become an active combatant, directly attacking and facing off with the magenta-haired fighter while using purple energy.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_order_05",
+      "video_id": "694",
+      "line_no": 95,
+      "answer_signature": "[\"Around 00:02:15–00:02:17, the yellow figure is outside beside a clearly Minecraft-labeled billboard with the orange figure.\", \"Around 00:02:17–00:02:20, the figures move to a Minecraft-themed display or entrance marked with text including “ENTER THE WORLD.”\", \"Around 00:03:36–00:03:39, the yellow figure appears in a blocky Minecraft landscape near a crafting table and takes up a pickaxe.\", \"Around 00:03:39–00:03:43, it approaches gray stone blocks and repeatedly mines them with the pickaxe, breaking off block fragments.\", \"Around 00:04:51–00:04:56, it is subsequently shown inside or behind a transparent enclosure in intense red lighting, with its body or arm extended within the red block-like space.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_order_06",
+      "video_id": "718",
+      "line_no": 96,
+      "answer_signature": "[\"The documentary first shows the presenter with local workers and miners at the extraction area.\", \"It then focuses on the physical mineral work itself, showing workers in an open quarry manually handling and breaking large rocks.\", \"Finally, it follows up online about the mining and working conditions; the exchange says there is no available information and raises concerns about legal mining and possible child labour, while offering a mining video instead.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_order_07",
+      "video_id": "710",
+      "line_no": 97,
+      "answer_signature": "[\"A dark-haired man sits across from a white-haired passenger at a set dining table, and the view moves into a closer shot of him.\", \"A suited man gestures while conversing with a mustached man and a woman; a white-clad server carrying a tray passes behind them, followed by a view of the men seated at a table.\", \"The view widens to the dining carriage, showing seated women and two men standing in the aisle, then cuts to a close-up of a bespectacled man in a gray suit.\", \"The sequence shows another table conversation and ends with a mustached passenger looking at himself in a small round mirror, culminating in a close-up of his reflection.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_order_08",
+      "video_id": "708",
+      "line_no": 98,
+      "answer_signature": "[\"Around 00:06:03–00:06:11, the face-painted man confronts a bald man at close range and physically grapples with or holds him down.\", \"Around 00:10:35–00:10:43, he has another extremely close, tense face-to-face encounter with an older bald man, gripping him near the neck or collar.\", \"Around 00:36:24–00:36:32, he appears in a white hospital uniform and leans over an injured blond man in a hospital bed, continuing the close interaction in a bedside setting.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_order_09",
+      "video_id": "705",
+      "line_no": 99,
+      "answer_signature": "[\"Around 00:27:55, the long-haired woman converses with a short-haired blonde woman.\", \"Around 00:38:18, she converses with an adult man in a suit in an office.\", \"Around 00:40:36, she is reclining on a sofa with a large white-and-brown dog, petting it.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_state_01",
+      "video_id": "699",
+      "line_no": 100,
+      "answer_signature": "false",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_state_02",
+      "video_id": "692",
+      "line_no": 101,
+      "answer_signature": "\"An \\\"Urgent Message\\\" modal dialog displaying \\\"PLEASE!\\\"\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_state_03",
+      "video_id": "711",
+      "line_no": 102,
+      "answer_signature": "\"The computer display changes from a white interface with blue block-like graphical elements to brain/MRI scan images.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_state_04",
+      "video_id": "702",
+      "line_no": 103,
+      "answer_signature": "\"His face changes from appearing clean and uninjured to visibly bloodied, with blood around his nose and mouth.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 99.3s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_state_05",
+      "video_id": "724",
+      "line_no": 104,
+      "answer_signature": "\"The headline changes from \\\"California storm with high winds drops up to two metres of snow\\\" to \\\"Cities, provinces look to Ottawa for disaster preparedness plan\\\".\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_state_06",
+      "video_id": "719",
+      "line_no": 105,
+      "answer_signature": "\"Playing with colorful toys or blocks on the floor\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 87.5s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_state_07",
+      "video_id": "716",
+      "line_no": 106,
+      "answer_signature": "\"The opening title card displays “THE LIVES OF THE AMISH” and later credits “A Film by Barbara Völkel”; the later field footage has no comparable title or credit text, aside from the persistent DW logo.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_state_08",
+      "video_id": "722",
+      "line_no": 107,
+      "answer_signature": "\"Alice Evans — Visiting scholar at Stanford University\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_film_television_state_09",
+      "video_id": "703",
+      "line_no": 108,
+      "answer_signature": "\"Coma → BEYOND\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_boundary_01",
+      "video_id": "650",
+      "line_no": 109,
+      "answer_signature": "278.531",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_boundary_02",
+      "video_id": "634",
+      "line_no": 110,
+      "answer_signature": "1132.824",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_boundary_03",
+      "video_id": "657",
+      "line_no": 111,
+      "answer_signature": "1141.709",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_boundary_04",
+      "video_id": "632",
+      "line_no": 112,
+      "answer_signature": "634.8",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_boundary_05",
+      "video_id": "690",
+      "line_no": 113,
+      "answer_signature": "744.0",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_boundary_06",
+      "video_id": "646",
+      "line_no": 114,
+      "answer_signature": "2277.281",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 21.6s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_boundary_07",
+      "video_id": "658",
+      "line_no": 115,
+      "answer_signature": "2883.0",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_boundary_08",
+      "video_id": "672",
+      "line_no": 116,
+      "answer_signature": "695.42",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_boundary_09",
+      "video_id": "626",
+      "line_no": 117,
+      "answer_signature": "1848.004",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_count_01",
+      "video_id": "678",
+      "line_no": 118,
+      "answer_signature": "6",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 6 but counted_event evidence is 3"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_count_02",
+      "video_id": "672",
+      "line_no": 119,
+      "answer_signature": "3",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 3 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_count_03",
+      "video_id": "666",
+      "line_no": 120,
+      "answer_signature": "1",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 1 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_count_04",
+      "video_id": "658",
+      "line_no": 121,
+      "answer_signature": "3",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 3 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_count_05",
+      "video_id": "654",
+      "line_no": 122,
+      "answer_signature": "3",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 3 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_count_06",
+      "video_id": "616",
+      "line_no": 123,
+      "answer_signature": "8",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 8 but counted_event evidence is 3"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_count_07",
+      "video_id": "646",
+      "line_no": 124,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_count_08",
+      "video_id": "615",
+      "line_no": 125,
+      "answer_signature": "5",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 5 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 108.5s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_count_09",
+      "video_id": "682",
+      "line_no": 126,
+      "answer_signature": "[3, 3]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_fact_01",
+      "video_id": "632",
+      "line_no": 127,
+      "answer_signature": "\"Meaning Facebook own all 4 of the most downloaded apps of the decade.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 8.4s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_fact_02",
+      "video_id": "626",
+      "line_no": 128,
+      "answer_signature": "\"60%\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 28.5s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_fact_03",
+      "video_id": "654",
+      "line_no": 129,
+      "answer_signature": "\"VLADIMIR ROMANOVSKY\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_fact_04",
+      "video_id": "615",
+      "line_no": 130,
+      "answer_signature": "\"GOODBYE, COLUMBUS\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_fact_05",
+      "video_id": "602",
+      "line_no": 131,
+      "answer_signature": "\"PARTITIONS OF POLAND\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_fact_06",
+      "video_id": "647",
+      "line_no": 132,
+      "answer_signature": "\"10 Quintillion Solar Masses\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_fact_07",
+      "video_id": "646",
+      "line_no": 133,
+      "answer_signature": "\"Fritz Zwicky\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_fact_08",
+      "video_id": "624",
+      "line_no": 134,
+      "answer_signature": "\"Top 6 Ways to Reduce Insulin\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_fact_09",
+      "video_id": "609",
+      "line_no": 135,
+      "answer_signature": "\"ZAGAZIG UNIVERSITY\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_identity_01",
+      "video_id": "650",
+      "line_no": 136,
+      "answer_signature": "\"Lunar Module\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_identity_02",
+      "video_id": "626",
+      "line_no": 137,
+      "answer_signature": "\"Sten Ekberg\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_identity_03",
+      "video_id": "634",
+      "line_no": 138,
+      "answer_signature": "false",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_identity_04",
+      "video_id": "647",
+      "line_no": 139,
+      "answer_signature": "\"Shapley\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_identity_05",
+      "video_id": "627",
+      "line_no": 140,
+      "answer_signature": "\"Heather Berlin\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_identity_06",
+      "video_id": "654",
+      "line_no": 141,
+      "answer_signature": "\"handling and examining dark specimens at a laboratory workbench while wearing purple gloves\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 56.0s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_identity_07",
+      "video_id": "616",
+      "line_no": 142,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_identity_08",
+      "video_id": "658",
+      "line_no": 143,
+      "answer_signature": "\"He was holding up and examining a piece of rock.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_identity_09",
+      "video_id": "686",
+      "line_no": 144,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_order_01",
+      "video_id": "666",
+      "line_no": 145,
+      "answer_signature": "[\"C\", \"B\", \"A\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_order_02",
+      "video_id": "650",
+      "line_no": 146,
+      "answer_signature": "[\"C\", \"A\", \"B\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_order_03",
+      "video_id": "682",
+      "line_no": 147,
+      "answer_signature": "[\"Around 00:09:37–00:09:39, the presenter holds a white handset and a dark handset side by side, with their backs facing the camera.\", \"The presentation then narrows to a single handset: he is shown holding one phone alone, first the white handset and later a dark handset mainly showing its back or edge.\", \"Around 00:27:00–00:27:07, he holds one handset upright with its illuminated purple screen facing the camera.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_order_04",
+      "video_id": "616",
+      "line_no": 148,
+      "answer_signature": "[\"Kyoto cuisine\", \"Kyoto pickles\", \"Kyoto sushi\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_order_05",
+      "video_id": "657",
+      "line_no": 149,
+      "answer_signature": "[\"Close-ups of a hairy hand alternate with shots of the bearded man gesturing in front of the mountain range.\", \"A blue-covered book is shown in his hands, followed by a wider view of him seated among rocks with the book; the book is shown again.\", \"A waterfall is shown.\", \"The bearded man appears in close-up against the mountain backdrop.\", \"The sequence ends with a wide view of the mountain landscape.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_order_06",
+      "video_id": "634",
+      "line_no": 150,
+      "answer_signature": "[\"Set up a financial vision board and utilise goal-based investing\", \"Experiment with dollar-cost averaging, consistently investing over time to buy more shares when prices are low and fewer when prices are high\", \"Maintain a high savings rate, often 50% or more of income, and invest in low-cost, diversified portfolios to maximise returns\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_order_07",
+      "video_id": "632",
+      "line_no": 151,
+      "answer_signature": "[\"WhatsApp first presents its anti-ad position in a blog post titled “Why we don’t sell ads.”\", \"The video then shows CNN reporting that Facebook buys WhatsApp for $19 billion in cash and stock.\", \"Later, it shows a WIRED headline claiming, “WhatsApp Has Shared Your Data With Facebook for Years, Actually.”\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_order_08",
+      "video_id": "624",
+      "line_no": 152,
+      "answer_signature": "[\"“What causes Insulin Resistance?” — a comparison of normal insulin metabolism with insulin resistance\", \"“Current Treatment — Idiotic” — a treatment-critique slide with a declining glucose-disposal graph and a warning about treating hyperinsulinemia with insulin\", \"“Treatment Considerations” — emphasizes reducing rather than increasing insulin and using dietary treatment\", \"“How It Works” — explains that the body stores energy as sugar in the form of glycogen and as fat in essentially unlimited stores, for later use\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_order_09",
+      "video_id": "678",
+      "line_no": 153,
+      "answer_signature": "[\"C\", \"B\", \"A\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_state_01",
+      "video_id": "627",
+      "line_no": 154,
+      "answer_signature": "\"a blue bowl\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 82.5s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_state_02",
+      "video_id": "624",
+      "line_no": 155,
+      "answer_signature": "[\"Treatment Considerations\", \"Case 1 - Richard\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_state_03",
+      "video_id": "678",
+      "line_no": 156,
+      "answer_signature": "\"The circular chest emblem is replaced by a white stacked text design reading “FAITH” over “FEAR.”\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_state_04",
+      "video_id": "682",
+      "line_no": 157,
+      "answer_signature": "\"The 2012 Galaxy S3 graphic shows a single compact rear camera near the top center, while the later black phone has three rear cameras stacked vertically in a raised module near the upper-left corner.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_state_05",
+      "video_id": "672",
+      "line_no": 158,
+      "answer_signature": "\"The gray cat changes from being upright/standing beside the woman during the standing section to lying down on the floor beside her during the later kneeling section.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_state_06",
+      "video_id": "661",
+      "line_no": 159,
+      "answer_signature": "\"It changes from a red-cross-marked medical or ambulance vehicle beside a field hospital to an unmarked, armed tracked tank moving through a town street.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_state_07",
+      "video_id": "686",
+      "line_no": 160,
+      "answer_signature": "\"The side enclosure changes from being removed/open, exposing the interior, to being installed as a closed transparent glass panel on the completed tower.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_state_08",
+      "video_id": "609",
+      "line_no": 161,
+      "answer_signature": "\"It changes from a ragged, largely foot-bound group traveling through wooded countryside with pack animals to an organized procession of mounted Crusaders outside a fortified city, carrying Christian icon and cross banners.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_knowledge_state_09",
+      "video_id": "602",
+      "line_no": 162,
+      "answer_signature": "\"In the 1613 graphic, the red RUSSIA territory is shown as a more localized area centered on European Russia. In the 1905 graphic, it is depicted as a much larger transcontinental expanse stretching across northern Eurasia and Siberia to the Pacific.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_boundary_01",
+      "video_id": "824",
+      "line_no": 163,
+      "answer_signature": "1001.246",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_boundary_02",
+      "video_id": "861",
+      "line_no": 164,
+      "answer_signature": "921.334",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_boundary_03",
+      "video_id": "857",
+      "line_no": 165,
+      "answer_signature": "1515.075",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 26.8s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_boundary_04",
+      "video_id": "864",
+      "line_no": 166,
+      "answer_signature": "1387.85",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_boundary_05",
+      "video_id": "851",
+      "line_no": 167,
+      "answer_signature": "1888.1",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 83.6s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_boundary_06",
+      "video_id": "880",
+      "line_no": 168,
+      "answer_signature": "1300",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_boundary_07",
+      "video_id": "845",
+      "line_no": 169,
+      "answer_signature": "408",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_boundary_08",
+      "video_id": "876",
+      "line_no": 170,
+      "answer_signature": "342.5",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 32.7s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_boundary_09",
+      "video_id": "846",
+      "line_no": 171,
+      "answer_signature": "1037.144",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_count_01",
+      "video_id": "880",
+      "line_no": 172,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_count_02",
+      "video_id": "832",
+      "line_no": 173,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 2 but counted_event evidence is 3"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_count_03",
+      "video_id": "870",
+      "line_no": 174,
+      "answer_signature": "5",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 5 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_count_04",
+      "video_id": "844",
+      "line_no": 175,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_count_05",
+      "video_id": "835",
+      "line_no": 176,
+      "answer_signature": "5",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_count_06",
+      "video_id": "860",
+      "line_no": 177,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_count_07",
+      "video_id": "890",
+      "line_no": 178,
+      "answer_signature": "5",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 5 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_count_08",
+      "video_id": "883",
+      "line_no": 179,
+      "answer_signature": "6",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 6 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_count_09",
+      "video_id": "845",
+      "line_no": 180,
+      "answer_signature": "4",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_fact_01",
+      "video_id": "835",
+      "line_no": 181,
+      "answer_signature": "\"$6.20\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_fact_02",
+      "video_id": "832",
+      "line_no": 182,
+      "answer_signature": "\"NEW YORK\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_fact_03",
+      "video_id": "852",
+      "line_no": 183,
+      "answer_signature": "\"GARMIN\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 29.3s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_fact_04",
+      "video_id": "887",
+      "line_no": 184,
+      "answer_signature": "\"BODiPreviews.com\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 45.6s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_fact_05",
+      "video_id": "824",
+      "line_no": 185,
+      "answer_signature": "\"Budget Friendly Creations\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 52.3s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_fact_06",
+      "video_id": "883",
+      "line_no": 186,
+      "answer_signature": "30",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_fact_07",
+      "video_id": "864",
+      "line_no": 187,
+      "answer_signature": "\"It's a pineapple\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_fact_08",
+      "video_id": "884",
+      "line_no": 188,
+      "answer_signature": "\"QATAR AIRWAYS\"",
+      "issues": []
+    },
+    {
+      "item_id": "vmmv2_life_record_fact_09",
+      "video_id": "846",
+      "line_no": 189,
+      "answer_signature": "\"CHANEL\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_identity_01",
+      "video_id": "829",
+      "line_no": 190,
+      "answer_signature": "\"paintbrush\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 91.4s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_identity_02",
+      "video_id": "887",
+      "line_no": 191,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_identity_03",
+      "video_id": "861",
+      "line_no": 192,
+      "answer_signature": "\"Moldovan grandpa\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_identity_04",
+      "video_id": "875",
+      "line_no": 193,
+      "answer_signature": "\"The dark-maned adult male seen by the tree and later beside a lioness, around 00:47:47–00:47:55.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_identity_05",
+      "video_id": "860",
+      "line_no": 194,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_identity_06",
+      "video_id": "832",
+      "line_no": 195,
+      "answer_signature": "\"Josh\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_identity_07",
+      "video_id": "827",
+      "line_no": 196,
+      "answer_signature": "\"She later paints the assembled kitchen island/bar cabinet.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_identity_08",
+      "video_id": "824",
+      "line_no": 197,
+      "answer_signature": "\"an orange plastic bottle\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_identity_09",
+      "video_id": "890",
+      "line_no": 198,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_order_01",
+      "video_id": "857",
+      "line_no": 199,
+      "answer_signature": "[\"The video first shows several little baby goslings gathered in a clear indoor enclosure.\", \"Later, the waterfowl are shown outdoors in a grassy field, moving together as a flock.\", \"The flock then gathers beside an outdoor shelter and several water tubs, with birds standing around and bathing in the pools.\", \"In the later shelter scene, the geese and goslings cluster at and move through a straw-lined coop or shelter entrance.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_order_02",
+      "video_id": "851",
+      "line_no": 200,
+      "answer_signature": "[\"She relaxes while reclining on a couch at home.\", \"She later stops at Ralphs, moving through the grocery store's produce and floral sections.\", \"She then goes to a gym, where she performs bicep curls and shows the gym equipment.\", \"Afterward, in the kitchen, she opens and removes items from a cardboard Amazon package.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_order_03",
+      "video_id": "835",
+      "line_no": 201,
+      "answer_signature": "[\"C\", \"B\", \"A\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_order_04",
+      "video_id": "845",
+      "line_no": 202,
+      "answer_signature": "[\"She first displays her wrist wearing a slim silver-toned bracelet.\", \"She then presents a close-up of a gold beaded bracelet alongside a silver/rhinestone bracelet.\", \"She finishes by showing a larger mixed stack of several gold and silver bracelets.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_order_05",
+      "video_id": "861",
+      "line_no": 203,
+      "answer_signature": "[\"B\", \"A\", \"C\", \"D\", \"E\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_order_06",
+      "video_id": "827",
+      "line_no": 204,
+      "answer_signature": "[\"She first handles and inspects a turned wooden piece outdoors beside the stored wood.\", \"She then handles the long turned piece lying horizontally on supports at the outdoor workbench.\", \"Finally, indoors, she lifts one of the turned pieces upright, points out its turned details, and brings it closer for display.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_order_07",
+      "video_id": "829",
+      "line_no": 205,
+      "answer_signature": "[\"The excess edge material around the white cylindrical planter is trimmed with scissors.\", \"The planter's edge band is then finished by applying black paint, with the geometric decorative motif visible on the white body.\", \"Finally, two completed white planters with black edge bands, matching motifs, and green plants are displayed side by side.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_order_08",
+      "video_id": "852",
+      "line_no": 206,
+      "answer_signature": "[\"The closed retail watch package is first held up and handled.\", \"The gray inner box is separated from the outer carton, and its lid is lifted.\", \"A round black watch is revealed seated in the fitted insert.\", \"The watch next appears fastened on a wrist while the band and watch face are adjusted and displayed.\", \"In the later tight wrist close-up, the watch shows a setup/loading screen with a central icon and blue circular progress ring while a phone is held nearby.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_order_09",
+      "video_id": "844",
+      "line_no": 207,
+      "answer_signature": "[\"It first presents the Prada logo alongside the House of Savoy coat of arms.\", \"It then shows Prada fashion imagery, including a model carrying a handbag, before introducing Patrizio Bertelli and Miuccia Prada by name.\", \"Later, after more runway footage, it identifies Miuccia Prada as the designer and shows her in an interview.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_state_01",
+      "video_id": "864",
+      "line_no": 208,
+      "answer_signature": "\"LAKE POWELL\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_state_02",
+      "video_id": "844",
+      "line_no": 209,
+      "answer_signature": "\"Raf Simons\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_state_03",
+      "video_id": "827",
+      "line_no": 210,
+      "answer_signature": "\"The broad front changes from a natural/unfinished wood finish to a gray painted finish.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 118.9s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_state_04",
+      "video_id": "857",
+      "line_no": 211,
+      "answer_signature": "\"The barrel is carried into the pig enclosure and placed on a wooden stand.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_state_05",
+      "video_id": "852",
+      "line_no": 212,
+      "answer_signature": "\"It changes from a pink/red-accented graphic display to a blue circular progress/loading ring.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_state_06",
+      "video_id": "851",
+      "line_no": 213,
+      "answer_signature": "\"She changes from applying eye makeup to working at her desk, typing on a computer.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_state_07",
+      "video_id": "846",
+      "line_no": 214,
+      "answer_signature": "\"It is first held up close in one hand for display; later, in the mirror scene, the woman carries it in front of her by its handle as part of her outfit.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_state_08",
+      "video_id": "840",
+      "line_no": 215,
+      "answer_signature": "\"In the shop-shelf scene he wears a gray cloth face mask, whereas in the later checkout scene his face is uncovered.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_life_record_state_09",
+      "video_id": "829",
+      "line_no": 216,
+      "answer_signature": "\"In the cord-arranging shot, the tan cord-covered container appears plain, with no visible motifs. In the later view, it is decorated with black leaf-like shapes and several brown round embellishments.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 82.7s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_boundary_01",
+      "video_id": "765",
+      "line_no": 217,
+      "answer_signature": "2114.465",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_boundary_02",
+      "video_id": "780",
+      "line_no": 218,
+      "answer_signature": "1657.0",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 7.5s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_boundary_03",
+      "video_id": "742",
+      "line_no": 219,
+      "answer_signature": "557.338",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_boundary_04",
+      "video_id": "768",
+      "line_no": 220,
+      "answer_signature": "2206.467",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_boundary_05",
+      "video_id": "760",
+      "line_no": 221,
+      "answer_signature": "2705.796",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_boundary_06",
+      "video_id": "749",
+      "line_no": 222,
+      "answer_signature": "2290.468",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_boundary_07",
+      "video_id": "750",
+      "line_no": 223,
+      "answer_signature": "2440.101",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_boundary_08",
+      "video_id": "775",
+      "line_no": 224,
+      "answer_signature": "1966.0",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_boundary_09",
+      "video_id": "759",
+      "line_no": 225,
+      "answer_signature": "1525.015",
+      "issues": [
+        {
+          "level": "error",
+          "code": "invalid_evidence_role",
+          "message": "Evidence 1 role None"
+        },
+        {
+          "level": "error",
+          "code": "boundary_evidence",
+          "message": "Temporal boundary requires boundary_before and boundary_after"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_count_01",
+      "video_id": "760",
+      "line_no": 226,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_count_02",
+      "video_id": "770",
+      "line_no": 227,
+      "answer_signature": "4",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 4 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_count_03",
+      "video_id": "732",
+      "line_no": 228,
+      "answer_signature": "3",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_count_04",
+      "video_id": "772",
+      "line_no": 229,
+      "answer_signature": "3",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 3 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_count_05",
+      "video_id": "757",
+      "line_no": 230,
+      "answer_signature": "4",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_count_06",
+      "video_id": "765",
+      "line_no": 231,
+      "answer_signature": "3",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_count_07",
+      "video_id": "775",
+      "line_no": 232,
+      "answer_signature": "2",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_count_08",
+      "video_id": "780",
+      "line_no": 233,
+      "answer_signature": "8",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_count_09",
+      "video_id": "736",
+      "line_no": 234,
+      "answer_signature": "3",
+      "issues": [
+        {
+          "level": "error",
+          "code": "count_reconstruction",
+          "message": "Answer is 3 but counted_event evidence is 2"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_fact_01",
+      "video_id": "758",
+      "line_no": 235,
+      "answer_signature": "\"UNITED 4-0 WIGAN\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_fact_02",
+      "video_id": "778",
+      "line_no": 236,
+      "answer_signature": "\"West 9 - East 10\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_fact_03",
+      "video_id": "743",
+      "line_no": 237,
+      "answer_signature": "\"20 LOW,MEDIUM, & HIGH DRIBBLES IN 60 SECONDS\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_fact_04",
+      "video_id": "769",
+      "line_no": 238,
+      "answer_signature": "\"BRASIL\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_fact_05",
+      "video_id": "736",
+      "line_no": 239,
+      "answer_signature": "\"REPLAY\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 10.2s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_fact_06",
+      "video_id": "757",
+      "line_no": 240,
+      "answer_signature": "false",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_fact_07",
+      "video_id": "768",
+      "line_no": 241,
+      "answer_signature": "\"BAHAMAS\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 50.8s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_fact_08",
+      "video_id": "754",
+      "line_no": 242,
+      "answer_signature": "\"castroledge.com\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_fact_09",
+      "video_id": "732",
+      "line_no": 243,
+      "answer_signature": "\"MEIKO\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_identity_01",
+      "video_id": "754",
+      "line_no": 244,
+      "answer_signature": "7",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_identity_02",
+      "video_id": "769",
+      "line_no": 245,
+      "answer_signature": "\"DUPLANTIS\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_identity_03",
+      "video_id": "763",
+      "line_no": 246,
+      "answer_signature": "\"Michael Phelps\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_identity_04",
+      "video_id": "770",
+      "line_no": 247,
+      "answer_signature": "\"Ksenia Bailo and Sofia Esman\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_identity_05",
+      "video_id": "749",
+      "line_no": 248,
+      "answer_signature": "\"He gestures with both hands in front of his chest, repeatedly bringing his fingertips together in a steepled or clasped pose.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_identity_06",
+      "video_id": "743",
+      "line_no": 249,
+      "answer_signature": "\"The blond participant wearing a black T-shirt and pink shorts\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_identity_07",
+      "video_id": "731",
+      "line_no": 250,
+      "answer_signature": "\"FINALS\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_identity_08",
+      "video_id": "768",
+      "line_no": 251,
+      "answer_signature": "\"MAYER\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_identity_09",
+      "video_id": "758",
+      "line_no": 252,
+      "answer_signature": "\"Cristiano Ronaldo\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_order_01",
+      "video_id": "760",
+      "line_no": 253,
+      "answer_signature": "[\"Around 00:16:10–00:16:18, the scoreboard reads MAN.CIT 0–1 BARCA, meaning Barcelona leads 1–0, while the yellow-shirted Barcelona side circulates the ball through a passing sequence.\", \"Around 00:18:47–00:18:55, the scoreboard reads MAN.CIT 0–2 BARCA, showing Barcelona's lead has increased to 2–0 as Barcelona advances toward Manchester City's penalty area.\", \"Around 00:19:28–00:19:36, the 0–2 score remains displayed and play continues, with Barcelona attacking in and around the box and the goalkeeper reacting to the resulting chance before play moves on.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_order_02",
+      "video_id": "759",
+      "line_no": 254,
+      "answer_signature": "[\"Around 00:25:21–00:25:29, a broad view shows red-shirted players and staff assembled across the pitch.\", \"Around 00:31:19–00:31:22, the view shifts to the celebrating stadium crowd.\", \"Around 00:31:23–00:31:27, the FA Cup trophy is shown with officials and formally dressed people nearby.\", \"Around 00:34:30–00:34:38, the presentation group of red-shirted players and medal wearers is shown, including the clearly visible red jersey labeled \\\"HENDERSON\\\" with number \\\"14\\\".\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_order_03",
+      "video_id": "763",
+      "line_no": 255,
+      "answer_signature": "[\"B\", \"A\", \"D\", \"C\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_order_04",
+      "video_id": "750",
+      "line_no": 256,
+      "answer_signature": "[\"Around 00:40:36-00:40:41, the on-screen setup introduces Johnny's first hint: \\\"PER GAME 3 REBOUNDS.\\\"\", \"Around 00:40:43-00:40:44, the challenge is identified as a \\\"3 POINT SHOOTOUT,\\\" with \\\"2 SHOTS FROM EACH SPOT.\\\"\", \"Around 00:45:28-00:45:30, the participants begin the sunny-court shooting action, including a player in black taking a shot.\", \"Around 00:48:30 onward, confetti appears and the foreground man in black is labeled \\\"WINNER,\\\" revealing the winner.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_order_05",
+      "video_id": "749",
+      "line_no": 257,
+      "answer_signature": "[\"Black-and-white historical team-photo collage\", \"Title card identifying NEBOJŠA POPOVIĆ\", \"1979 marker\", \"1980 marker\", \"1990 marker\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_order_06",
+      "video_id": "743",
+      "line_no": 258,
+      "answer_signature": "[\"Around 00:25:10-00:25:15, the rule display states: \\\"TAKE 2 SHOTS FROM TOP OF THE KEY\\\" and \\\"EACH SHOT MADE = BURPEE FORFEIT.\\\"\", \"Around 00:27:36-00:27:44, participants carry out the forfeit by doing burpees on the court beneath the basket.\", \"Around 00:28:52-00:29:00, the participants regroup in a lineup on the court.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_order_07",
+      "video_id": "736",
+      "line_no": 259,
+      "answer_signature": "[\"Around 00:07:54–00:08:02, red- and blue-marked champions clashed in a crowded lane amid large minion waves.\", \"Around 00:14:54–00:15:02, the action shifted to the river dragon pit, where the blue-marked side was fighting the dragon and the red-marked side approached to contest.\", \"Around 00:16:13–00:16:21, the sides engaged again in a lane beside a defensive tower, with the blue-marked side pressing toward the red-marked tower area.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_order_08",
+      "video_id": "732",
+      "line_no": 260,
+      "answer_signature": "[\"Around 00:02:29, the broadcast displays the GAME 3 lineup for Top Esports versus Beijing JDG, showing the player rosters.\", \"Around 00:14:42, the broadcast has moved into live match gameplay with the in-game HUD and player-gold panels visible.\", \"Around 00:22:13-00:22:14, a fight near the dragon pit produces a visible 2 KILL announcement.\", \"Around 00:22:15-00:22:16, the multi-kill sequence culminates in the on-screen TRIPLE KILL announcement.\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_order_09",
+      "video_id": "731",
+      "line_no": 261,
+      "answer_signature": "[\"Around 00:29:56–00:30:04, the players are spread across mid lane and the adjacent jungle, repositioning and probing rather than committing to one large fight.\", \"Around 00:31:32–00:31:36, the action briefly tightens into a localized lane/jungle skirmish, with several champions clustering and exchanging abilities.\", \"By roughly 00:31:37–00:31:40, the view shifts again as units and champions continue moving through another lane/river area, so the combat remains distributed across the map.\", \"At about 00:34:46, the action reaches the blue-side base; the broadcast displays “Blue turret destroyed!” while champions converge around the exposed base structures.\", \"From approximately 00:34:48 to 00:34:50, the base fight intensifies, successive takedowns appear in the combat feed, and the broadcast displays “DOUBLE KILL!”\"]",
+      "issues": [
+        {
+          "level": "error",
+          "code": "order_cardinality",
+          "message": "Event-order answer must contain at least three labels and match evidence count"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_state_01",
+      "video_id": "765",
+      "line_no": 262,
+      "answer_signature": "\"Luvo Manyonga is declared the men's long-jump gold medalist with a winning mark of 8.48 m.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_state_02",
+      "video_id": "740",
+      "line_no": 263,
+      "answer_signature": "\"The game view has changed from full-color active play to a grayscale death-state view, showing the base area while the player is dead or awaiting respawn.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_state_03",
+      "video_id": "763",
+      "line_no": 264,
+      "answer_signature": "\"It changes from \\\"7. Men's 100m Breaststroke\\\" to \\\"2. Men's 100m Butterfly.\\\"\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_state_04",
+      "video_id": "780",
+      "line_no": 265,
+      "answer_signature": "true",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_state_05",
+      "video_id": "759",
+      "line_no": 266,
+      "answer_signature": "\"The presentation changes from a stadium-board announcement reading \\\"WINNERS 2022\\\" to a physical close-up display of the championship trophy, shown upright with red ribbons among the officials.\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_state_06",
+      "video_id": "758",
+      "line_no": 267,
+      "answer_signature": "\"UNITED\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_state_07",
+      "video_id": "757",
+      "line_no": 268,
+      "answer_signature": "\"The label changes from \\\"R16\\\" (Round of 16) to \\\"QTR-FINALS - 1ST LEG\\\" (quarter-finals, first leg).\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "weak_temporal_span",
+          "message": "Evidence span 96.8s is below threshold 120.0s"
+        },
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_state_08",
+      "video_id": "754",
+      "line_no": 269,
+      "answer_signature": "\"SKILL\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    },
+    {
+      "item_id": "vmmv2_sports_competition_state_09",
+      "video_id": "731",
+      "line_no": 270,
+      "answer_signature": "\"REPLAY changes to POWER PLAY\"",
+      "issues": [
+        {
+          "level": "error",
+          "code": "no_blind_visual_review",
+          "message": "Accepted item lacks a supporting blind visual review"
+        }
+      ]
+    }
+  ]
+}

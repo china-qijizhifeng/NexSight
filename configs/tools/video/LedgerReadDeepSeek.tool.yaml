@@ -1,0 +1,15 @@
+type: tool
+name: ledger_read
+description: >-
+  Read your full working-memory ledger. Always do this before giving your final
+  answer, so you reason over your recorded evidence rather than from memory of
+  frames that are no longer in context. Pass "current" as the request value.
+input_schema:
+  type: object
+  properties:
+    request:
+      type: string
+      description: Use the literal value "current" to read the current question ledger.
+  required:
+    - request
+  additionalProperties: false

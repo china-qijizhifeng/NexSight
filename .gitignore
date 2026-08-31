@@ -1,0 +1,33 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Runtime state and evaluation output
+artifacts/
+results/
+RUN/
+logs/
+*.log
+*.pid
+*.env
+
+# Generated visual data and local model weights
+frames/
+storyboards/
+red_candidates/
+*.pt
+*.pth
+*.ckpt
+
+# Local caches
+.tool_cache/
+*.db
+*.db-shm
+*.db-wal
+

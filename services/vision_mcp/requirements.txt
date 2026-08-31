@@ -1,0 +1,62 @@
+# Deployment requirements for vision_mcp_server.py
+#
+# This file is aligned with the verified environment:
+#   a dedicated Python environment with the vision extra
+#
+# External prerequisites that are NOT pip packages:
+# 1. A local CLIP-ReID checkout, pointed to by CLIPREID_REPO_DIR
+# 2. A CLIP-ReID config file, pointed to by CLIPREID_CONFIG_PATH
+# 3. A CLIP-ReID checkpoint, pointed to by CLIPREID_WEIGHT_PATH
+#
+# Notes:
+# - The versions below match the working clipreid-mcp environment.
+# - torch/torchvision here match the current GPU environment used by this MCP.
+# - If you deploy on a different CUDA stack, keep the version pair compatible.
+
+# Server / MCP stack
+fastapi==0.128.0
+starlette==0.50.0
+sse-starlette==3.3.2
+uvicorn==0.40.0
+mcp==1.25.0
+httpx==0.28.1
+httpx-sse==0.4.3
+
+# Core numerics / imaging
+numpy==2.4.2
+pillow==12.1.1
+opencv-contrib-python==4.10.0.84
+
+# PyTorch / model runtime
+torch==2.10.0
+torchvision==0.25.0
+transformers==4.57.3
+huggingface_hub==0.36.2
+tokenizers==0.22.2
+safetensors==0.7.0
+sentencepiece==0.2.1
+
+# CLIP-ReID support
+timm==1.0.25
+yacs==0.1.8
+ftfy==6.3.1
+regex==2026.2.28
+scipy==1.17.1
+scikit-image==0.26.0
+tqdm==4.67.3
+
+# PaddleOCR / PaddleX stack
+paddlepaddle-gpu==3.0.0
+paddleocr==3.4.0
+paddlex==3.4.0
+modelscope==1.34.0
+pyclipper==1.4.0
+shapely==2.1.2
+python-bidi==0.6.7
+pypdfium2==5.5.0
+ImageIO==2.37.2
+pandas==3.0.1
+colorlog==6.10.1
+prettytable==3.17.0
+ujson==5.11.0
+ruamel.yaml==0.19.1
