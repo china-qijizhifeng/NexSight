@@ -914,7 +914,8 @@ def main():
         question_type = sample.get("type", "unknown")
         window = sample.get("window", "total video")
         question = sample.get("question", "")
-        ground_truth = sample.get("answer", "").strip()
+        # Preserve structured references in the dataset; text is for legacy judging/output only.
+        ground_truth = str(sample.get("answer", "")).strip()
         answer_spec = sample.get("answer_spec")
 
         # Optional forced cache path for known unstable samples.

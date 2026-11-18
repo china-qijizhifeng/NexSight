@@ -2,7 +2,7 @@
 
 NexSight provides a video-understanding agent, an evaluation harness, and diagnostic baselines built on NexAU. The source includes uniform-frame Direct inference, tool-based inference, evidence-assisted Oracle diagnostics, a controlled matched-observation evaluator, and multiple-choice scoring adapters.
 
-This is a code release. It does not supply benchmark videos, new question manifests, model weights, private model services, or the frozen artifacts needed to reproduce every historical paper table. The defaults in the source are not a declaration of the historical Core310 experimental protocol. See [evaluation and provenance](docs/EVALUATION.md) before comparing runs.
+This release includes the code and the active [Core310 question annotations](benchmarks/annotations/core310/README.md): 310 questions across 108 source videos. It does not supply benchmark videos, evidence images, model weights, private model services, or the frozen artifacts needed to reproduce every historical paper table. The defaults in the source are not a declaration of the historical Core310 experimental protocol. See [evaluation and provenance](docs/EVALUATION.md) before comparing runs.
 
 ## Installation
 
@@ -53,9 +53,12 @@ Run an entry point with `--help` for its arguments. [EVALUATION.md](docs/EVALUAT
 
 ## Source map
 
+- [Core310 Query and GT](benchmarks/annotations/core310/qa.jsonl): lightweight index of the current 310 questions and reference answers.
+- [benchmarks](benchmarks/README.md): canonical input, release hashes, and version history.
+
 - [nexsight/harness](nexsight/harness): inference, budget controls, diagnostics, and analysis.
 - [video_tools.py](nexsight/video_tools.py), [image_tools.py](nexsight/image_tools.py), and [ledger_tools.py](nexsight/ledger_tools.py): observation and evidence tools.
-- [configs](configs): agent YAML, prompts, and tool definitions.
+- [configs](configs): agent YAML, prompts, tool definitions, and the [Core310 profile](configs/benchmarks/core310.yaml).
 - [scripts](scripts): manifest builders.
 - [nexsight/benchmarks](nexsight/benchmarks): benchmark-specific scoring.
 - [tests/unit](tests/unit): unit tests; these are not end-to-end model-service acceptance tests.
@@ -67,4 +70,4 @@ python -m nexsight.validation.layout
 python -m pytest tests/unit
 ```
 
-Prepare dataset manifests locally using the documented builders and adapters. Dataset-specific profile files and new question manifests are not included in this code package.
+The current benchmark input is [Core310 eval.jsonl](benchmarks/annotations/core310/eval.jsonl). Prepare the corresponding videos locally. External benchmark manifests can be built separately using the documented builders and adapters.

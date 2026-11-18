@@ -1,0 +1,40 @@
+schema_version: nexsight-benchmark-v1
+id: core310
+display_name: NEX-Sight Core310
+source:
+  name: NEX-Sight
+  version: release_v2_core310
+
+dataset:
+  manifest: benchmarks/annotations/core310/eval.jsonl
+  expected:
+    questions: 310
+    videos: 108
+
+task:
+  format: open_answer
+
+modalities:
+  video:
+    required_at_runtime: true
+    supplied_by_user: true
+    resolver_argument: --videos-root
+  evidence_images:
+    included: false
+    required_for_original_image_oracle: true
+
+runners:
+  agent:
+    entrypoint: nexsight-eval
+    config: configs/agents/video_understanding_agent.yaml
+    default_args: [--no_judge]
+  direct:
+    entrypoint: nexsight-direct-eval
+
+scoring:
+  denominator: 310
+  paper_judge_model: gpt-6-luna
+  paper_judge_reasoning_effort: high
+  note: >-
+    The final paper SDK Judge is a separate scoring stage. Built-in typed
+    answer_spec scores are not interchangeable with that semantic judgment.

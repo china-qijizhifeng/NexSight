@@ -1,5 +1,7 @@
 # NexVideoAgent 全部实验结果、分析与工作贡献
 
+> 历史记录：本文描述当时的题集与实验，不代表当前 Core310 的结果。当前 Query、GT 和版本哈希见 [Core310 发布说明](../benchmarks/annotations/core310/README.md)；旧题集可在 Git 历史 `8595c2a` 中查询。
+
 > 统计截止：2026-08-11  
 > 当前主评测集：`videomme_long_finegrained_v1`  
 > 文档定位：项目汇报、论文实验章节和后续实验设计的统一事实底稿

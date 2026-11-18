@@ -1,5 +1,7 @@
 # VideoMME-Long Finegrained 结果汇总
 
+> 历史记录：本文描述当时的题集与实验，不代表当前 Core310 的结果。当前 Query、GT 和版本哈希见 [Core310 发布说明](../benchmarks/annotations/core310/README.md)；旧题集可在 Git 历史 `8595c2a` 中查询。
+
 > 数据集：`annotations/videomme_long_finegrained_v1`，共 **60 题 / 30 视频**（每视频 2 题）。
 > 题型分布：`event_order` 51、`sparse_ocr` 8、`identity_tracking` 1。
 > 口径：均为**完整 60 题口径**（按 `preds.jsonl` 现算，按 `question_id` 去重取每题最后一次预测，判定字段 `normalized_correct` / `correct`）。

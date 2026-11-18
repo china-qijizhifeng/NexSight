@@ -1,0 +1,69 @@
+{
+  "schema_version": "nexsight-core310-release-v2",
+  "release_date": "2026-11-14",
+  "github_sync_date": "2026-11-18",
+  "active_count": 310,
+  "video_count": 108,
+  "source_composition": {
+    "revised_old_questions": 237,
+    "admitted_new_questions": 73
+  },
+  "excluded_question_ids": [
+    "nxsnew100_20261026_030_720"
+  ],
+  "question_types": {
+    "temporal_boundary": 50,
+    "cross_window_count": 32,
+    "unlocalized_fact_retrieval": 69,
+    "identity_tracking": 45,
+    "event_order": 60,
+    "state_attribute_change": 54
+  },
+  "files": {
+    "eval.jsonl": {
+      "sha256": "51c128a9e6ad4a923568190d6a054cd93ce3ca7d3d9d2285f0922f1a3b7f167e",
+      "bytes": 1943433,
+      "records": 310,
+      "role": "canonical evaluation input; byte-identical to frozen Core310 source"
+    },
+    "qa.jsonl": {
+      "sha256": "f1bd6a27701a0cc2c0f9b328edae555cb9041a87dc624b00194896b75dcaaaa5",
+      "bytes": 159610,
+      "records": 310,
+      "role": "reference view; exact selected fields from eval.jsonl",
+      "fields": [
+        "question_id",
+        "video",
+        "video_id",
+        "type",
+        "question",
+        "answer",
+        "answer_spec"
+      ]
+    }
+  },
+  "provenance": {
+    "source_release": "release_v2_core310/eval_active_310.jsonl",
+    "source_sha256": "51c128a9e6ad4a923568190d6a054cd93ce3ca7d3d9d2285f0922f1a3b7f167e",
+    "prior_core311_sha256": "ffdd3e9c57b9120cefdbcf98dd0bd9dc4d8a0fb60e90c944017f56ea3e10d8c4",
+    "data_transform": "none for eval.jsonl; key projection only for qa.jsonl",
+    "supersedes": [
+      "videomme_long_finegrained_final108",
+      "videomme_long_finegrained_final270"
+    ],
+    "prior_dataset_git_commit": "8595c2ae799e9428a76f7aa87cd6c405a2a228ec"
+  },
+  "evidence": {
+    "metadata_included": true,
+    "image_files_included": false,
+    "artifact_path_base": "directory containing an artifacts/ folder from the evidence bundle",
+    "unique_artifact_paths": 1080,
+    "videos_included": false
+  },
+  "scoring": {
+    "denominator": 310,
+    "paper_judge_model": "gpt-6-luna",
+    "paper_judge_reasoning_effort": "high",
+    "note": "The frozen data is shared with the internal Core310 evaluation. Built-in deterministic grading is not a replacement for the final paper SDK semantic Judge."
+  }
+}

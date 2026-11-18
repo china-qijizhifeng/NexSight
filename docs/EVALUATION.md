@@ -6,13 +6,15 @@ Commands below are explicit smoke-test examples, not historical paper configurat
 
 Install the compatible NexAU dependency and NexSight as described in the [README](../README.md). Prepare a vision-capable endpoint and inject credentials through environment variables. All paths below are examples within your checkout.
 
+The active NexSight input is [Core310](../benchmarks/annotations/core310/README.md), at `benchmarks/annotations/core310/eval.jsonl`: 310 questions across 108 videos. Use all 310 IDs and the published input hash for a full-set run. Videos and evidence images are supplied separately. This input replaces the older active question files; their versions remain in Git history.
+
 Evaluators consume JSONL with one object per question. A minimal multiple-choice record is:
 
 ```json
 {"question_id":"example-001","video":"example.mp4","type":"multiple_choice","question":"Which option is correct? A. First B. Second C. Third D. Fourth","answer":"B","answer_spec":{"kind":"choice","value":"B","labels":["A","B","C","D"]}}
 ```
 
-Use unique question IDs and preserve the question, reference answer, and `answer_spec` for each version. `video` can identify a local video under the supplied video root. The Direct resolver also supports extensionless IDs and common video containers. Check local availability before starting a batch. The tool evaluator currently expects `answer` to be a string; a list-valued `answer` reaches a `.strip()` call and fails. If adapting structured references, define and record their string serialization instead of silently changing their meaning.
+Use unique question IDs and preserve the question, reference answer, and `answer_spec` for each version. `video` can identify a local video under the supplied video root. The Direct resolver also supports extensionless IDs and common video containers. Check local availability before starting a batch. Core310 preserves three list-valued ordered references alongside their `answer_spec`. The tool evaluator converts `answer` to text for legacy text handling without rewriting the annotations. Structured grading continues to use `answer_spec`; list serialization is not a new semantic rubric.
 
 ### External benchmarks
 
@@ -21,7 +23,7 @@ Obtain metadata and videos from their official sources under their applicable te
 - [Video-MME](https://github.com/MME-Benchmarks/Video-MME)
 - [LVBench](https://github.com/zai-org/LVBench), including its [metadata distribution](https://huggingface.co/datasets/THUDM/LVBench)
 
-The code release includes builders, not newly bundled manifests or videos:
+For these external benchmarks, the release includes builders, not their newly generated manifests or videos:
 
 ```bash
 python scripts/build_lvbench_manifest.py \
@@ -43,7 +45,7 @@ The Direct executable defaults to 32 frames and storyboard delivery. Specify bot
 
 ```bash
 nexsight-direct-eval \
-  --data data/questions.jsonl --videos-root data/videos \
+  --data benchmarks/annotations/core310/eval.jsonl --videos-root data/videos \
   --out-dir results/direct64-smoke \
   --num-frames 64 --input-mode frames \
   --reasoning-effort high --max-completion-tokens 8192 \
@@ -68,7 +70,7 @@ For a controlled single-question batch:
 ```bash
 mkdir -p results/tool-smoke
 nexsight-eval \
-  --data data/questions.jsonl --videos_root data/videos \
+  --data benchmarks/annotations/core310/eval.jsonl --videos_root data/videos \
   --config configs/agents/my_agent.yaml \
   --out "$PWD/results/tool-smoke/preds.jsonl" \
   --raw_out "$PWD/results/tool-smoke/raw.jsonl" \
@@ -100,7 +102,7 @@ This evaluator combines global frames with frames selected from a record's `evid
 
 ```bash
 nexsight-oracle-eval \
-  --data data/questions_with_evidence.jsonl --videos-root data/videos \
+  --data benchmarks/annotations/core310/eval.jsonl --videos-root data/videos \
   --out-dir results/oracle-smoke \
   --evidence-mode oracle --delivery images \
   --global-frames 64 --evidence-frames 32 \

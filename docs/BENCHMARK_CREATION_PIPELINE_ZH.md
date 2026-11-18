@@ -1,5 +1,7 @@
 # 长视频细粒度 Benchmark 造题链路（简版）
 
+> 历史记录：本文描述当时的题集与实验，不代表当前 Core310 的结果。当前 Query、GT 和版本哈希见 [Core310 发布说明](../benchmarks/annotations/core310/README.md)；旧题集可在 Git 历史 `8595c2a` 中查询。
+
 本文说明 NexVideoAgent 如何从一批长视频构造可评测、可追溯的细粒度问答数据。完整执行规范由 annotate-long-video skill 定义；本文只介绍主要流程。
 
 ## 1. 目标
