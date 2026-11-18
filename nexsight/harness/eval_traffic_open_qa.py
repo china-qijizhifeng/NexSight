@@ -28,6 +28,7 @@ import traceback
 import logging
 import os
 import contextlib
+import sys
 from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -36,7 +37,7 @@ from typing import Any, Dict, List, Optional
 from dotenv import load_dotenv
 from nexau import Agent
 from nexau.core.messages import (
-    ImageBlock, Message, Role, TextBlock, 
+    ImageBlock, Message, TextBlock,
     ToolUseBlock, ToolResultBlock, ReasoningBlock
 )
 from nexsight.utils import parallel
@@ -184,12 +185,27 @@ def build_prompt(sample: Dict[str, Any], include_category_prompt: bool = False) 
     question = sample.get("question", "").strip()
     window = sample.get("window", "total video")
     question_type = sample.get("type", "unknown")
+    answer_spec = sample.get("answer_spec")
     
     if window == "total video" or window == "all video":
         window_hint = "请分析整个视频。"
     else:
         window_hint = f"请分析视频中 {window} 秒的时间段。"
     
+    if isinstance(answer_spec, dict) and answer_spec.get("kind") == "choice":
+        labels = [str(label).strip() for label in answer_spec.get("labels", []) if str(label).strip()]
+        allowed_labels = ", ".join(labels) if labels else "A, B, C, D"
+        answer_instructions = f"""这是选择题。只回答正确选项的标签（{allowed_labels}），不要回答选项文本。
+例如：<answer>A</answer>
+请确保 <answer> 标签内只包含一个选项标签，不要包含解释。"""
+    else:
+        answer_instructions = """你必须将最终答案放在 <answer>...</answer> 标签中，例如：
+- 如果问题要求回答 yes 或 no：<answer>yes</answer> 或 <answer>no</answer>
+- 如果问题要求回答数字：<answer>5</answer>
+- 如果问题要求回答时间：<answer>120s</answer>
+- 如果问题要求回答文字描述：<answer>your description</answer>
+请确保 <answer> 标签内只包含简洁的答案，不要包含解释。"""
+
     prompt = f"""
 {window_hint}
 
@@ -198,12 +214,7 @@ def build_prompt(sample: Dict[str, Any], include_category_prompt: bool = False) 
 
 **重要要求：**
 请仔细分析视频内容，然后回答问题。
-你必须将最终答案放在 <answer>...</answer> 标签中，例如：
-- 如果问题要求回答 yes 或 no：<answer>yes</answer> 或 <answer>no</answer>
-- 如果问题要求回答数字：<answer>5</answer>
-- 如果问题要求回答时间：<answer>120s</answer>
-- 如果问题要求回答文字描述：<answer>your description</answer>
-请确保 <answer> 标签内只包含简洁的答案，不要包含解释。
+{answer_instructions}
 
 """
     should_include_category_prompt = include_category_prompt and question_type in CATEGORY_SYSTEM_PROMPTS
@@ -531,7 +542,12 @@ def judge_prediction_safely(
         return simple_string_match_judge(ground_truth, prediction)
 
     try:
-        result = judge.judge(question, ground_truth, prediction) if judge is not None else deterministic_judge()
+        # Typed benchmark answers are canonical and must never be replaced by an
+        # LLM judge. The judge is only for legacy open-ended records that do not
+        # define an answer_spec.
+        result = deterministic_judge() if isinstance(answer_spec, dict) else (
+            judge.judge(question, ground_truth, prediction) if judge is not None else deterministic_judge()
+        )
         result = apply_post_judge_rules(
             question=question,
             question_type=question_type,
@@ -786,7 +802,7 @@ def main():
     print(f"📋 Agent config: {cfg}")
     print(f"📤 Output file: {out_path}")
     if args.no_judge:
-        print(f"⚖️  Judge: DISABLED (using simple string matching)")
+        print("⚖️  Judge: DISABLED (using deterministic grading)")
     else:
         print(f"⚖️  Judge model: {args.judge_model}")
         judge_base_url = args.judge_base_url or os.getenv("JUDGE_BASE_URL") or "https://api.openai.com/v1"
@@ -818,7 +834,7 @@ def main():
             thinking_level=thinking_level,
             thinking_budget=thinking_budget,
         )
-        print(f"🔷 Using Gemini official API format")
+        print("🔷 Using Gemini official API format")
         print(f"   Model: {os.getenv('LLM_MODEL')}")
         print(f"   Thinking: enabled (level={thinking_level}, budget={thinking_budget if thinking_budget is not None else 'default'})")
         print("   Thought summary: hidden from agent output, available in Langfuse")
@@ -904,13 +920,14 @@ def main():
         # Optional forced cache path for known unstable samples.
         if qid in cache_qids_set and qid in cached_pred_map:
             cached_pred = cached_pred_map[qid]
-            if judge is not None:
-                judge_result = judge.judge(question, ground_truth, cached_pred)
-            elif isinstance(cached_spec := next(
+            cached_spec = next(
                 (sample.get("answer_spec") for sample in records if sample.get("_question_id") == qid),
                 None,
-            ), dict):
+            )
+            if isinstance(cached_spec, dict):
                 judge_result = answer_spec_judge(cached_spec, cached_pred)
+            elif judge is not None:
+                judge_result = judge.judge(question, ground_truth, cached_pred)
             else:
                 judge_result = simple_string_match_judge(ground_truth, cached_pred)
             judge_result = apply_post_judge_rules(
@@ -964,7 +981,7 @@ def main():
             "max_run_seconds": args.harness_max_run_seconds,
         }
         if args.harness_control:
-            from harness_control_middleware import resolve_harness_budget_limits
+            from nexsight.harness_control_middleware import resolve_harness_budget_limits
 
             harness_budget_limits = resolve_harness_budget_limits(
                 question_type,
@@ -1037,7 +1054,7 @@ def main():
                     else:
                         agent = Agent.from_yaml(config_path=cfg)
                     if args.harness_control:
-                        from harness_control_middleware import HarnessControlMiddleware
+                        from nexsight.harness_control_middleware import HarnessControlMiddleware
 
                         agent.executor.middleware_manager.add(
                             HarnessControlMiddleware(

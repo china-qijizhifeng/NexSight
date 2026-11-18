@@ -2212,8 +2212,9 @@ class VisionModelManager:
             
             if not output_path:
                 import time
-                os.makedirs("/workspace/frames", exist_ok=True)
-                output_path = f"/workspace/frames/depth_{int(time.time() * 1000)}.png"
+                results_dir = Path(VIDEO_OCR_RESULTS_DIR).expanduser().resolve()
+                results_dir.mkdir(parents=True, exist_ok=True)
+                output_path = str(results_dir / f"depth_{int(time.time() * 1000)}.png")
             
             os.makedirs(os.path.dirname(output_path), exist_ok=True)
             viz_image = self._create_depth_visualization_with_legend(depth_normalized)
@@ -2423,8 +2424,9 @@ class VisionModelManager:
             
             if not output_path:
                 import time
-                os.makedirs("/workspace/frames", exist_ok=True)
-                output_path = f"/workspace/frames/flow_{int(time.time() * 1000)}.png"
+                results_dir = Path(VIDEO_OCR_RESULTS_DIR).expanduser().resolve()
+                results_dir.mkdir(parents=True, exist_ok=True)
+                output_path = str(results_dir / f"flow_{int(time.time() * 1000)}.png")
             
             os.makedirs(os.path.dirname(output_path), exist_ok=True)
             viz_image = self._create_flow_visualization_with_legend(flow_np, max_magnitude)

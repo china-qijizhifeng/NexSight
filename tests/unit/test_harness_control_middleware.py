@@ -179,6 +179,42 @@ def test_cache_key_requires_identical_parameters() -> None:
     assert calls == 2
 
 
+def test_video_tools_are_bound_to_authoritative_sample_path() -> None:
+    authoritative = "/bench/LVBench/videos/real-video.webm"
+    state = FakeAgentState("bound-video", context={"video_path": authoritative})
+    middleware = HarnessControlMiddleware(retry_backoff_seconds=0)
+    seen: list[ToolCallParams] = []
+
+    middleware.wrap_tool_call(
+        make_params(
+            state,
+            "watch_clip",
+            {
+                "video_path": "/hallucinated/short-path.webm",
+                "start_time": 10,
+                "end_time": 20,
+            },
+        ),
+        lambda params: seen.append(params) or visual_result(),
+    )
+
+    assert seen[0].parameters["video_path"] == authoritative
+    assert seen[0].execution_params["video_path"] == authoritative
+
+
+def test_non_video_tool_does_not_receive_authoritative_video_path() -> None:
+    state = FakeAgentState("non-video", context={"video_path": "/bench/real.webm"})
+    middleware = HarnessControlMiddleware(retry_backoff_seconds=0)
+    seen: list[ToolCallParams] = []
+
+    middleware.wrap_tool_call(
+        make_params(state, "ledger_read", {"section": "evidence"}),
+        lambda params: seen.append(params) or {"success": True},
+    )
+
+    assert "video_path" not in seen[0].parameters
+
+
 def test_timeline_sampling_is_bounded_using_metadata_duration(tmp_path) -> None:
     middleware = HarnessControlMiddleware(max_timeline_sample_frames=240)
     state = FakeAgentState("timeline")
@@ -818,7 +854,9 @@ def test_judge_failure_falls_back_without_losing_completed_prediction() -> None:
 
     result, errors = judge_prediction_safely(
         judge=BrokenJudge(),
-        answer_spec={"kind": "boolean", "value": True},
+        # The optional LLM judge is only used by legacy, untyped records.
+        # Typed references bypass it and are covered by the benchmark tests.
+        answer_spec=None,
         question="Is the event present?",
         question_type="event_order",
         ground_truth="yes",

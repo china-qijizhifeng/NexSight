@@ -1,0 +1,81 @@
+diff --git a/nexau/core/messages.py b/nexau/core/messages.py
+index 8788e88..9ffda3c 100644
+--- a/nexau/core/messages.py
++++ b/nexau/core/messages.py
+@@ -44,6 +44,9 @@ class ImageBlock(ContentBlock):
+     type: Literal["image"] = "image"
+     url: str | None = None
+     base64: str | None = None
++    # Durable path/hash metadata used only by trace persistence. Image bytes may
++    # still be carried transiently in url/base64 for the current model request.
++    artifact_ref: dict[str, Any] | None = None
+     mime_type: str = "image/jpeg"
+     # Optional hint for multimodal-capable models (OpenAI-style):
+     # "low" | "high" | "auto" (default).
+@@ -51,8 +54,8 @@ class ImageBlock(ContentBlock):
+ 
+     @model_validator(mode="after")
+     def _validate_source(self) -> ImageBlock:
+-        if not self.url and not self.base64:
+-            raise ValueError("ImageBlock requires either url or base64")
++        if not self.url and not self.base64 and not self.artifact_ref:
++            raise ValueError("ImageBlock requires url, base64, or artifact_ref")
+         if self.url and self.base64:
+             raise ValueError("ImageBlock cannot have both url and base64")
+         return self
+@@ -127,12 +130,17 @@ def parse_base64_data_url(url: str) -> tuple[str, str] | None:
+     return _parse_base64_data_url(url)
+ 
+ 
+-def _image_block_from_image_url(image_url: str, *, detail: Literal["low", "high", "auto"] = "auto") -> ImageBlock:
++def _image_block_from_image_url(
++    image_url: str,
++    *,
++    detail: Literal["low", "high", "auto"] = "auto",
++    artifact_ref: dict[str, Any] | None = None,
++) -> ImageBlock:
+     parsed = _parse_base64_data_url(image_url)
+     if parsed:
+         mime_type, b64 = parsed
+-        return ImageBlock(base64=b64, mime_type=mime_type, detail=detail)
+-    return ImageBlock(url=image_url, detail=detail)
++        return ImageBlock(base64=b64, artifact_ref=artifact_ref, mime_type=mime_type, detail=detail)
++    return ImageBlock(url=image_url, artifact_ref=artifact_ref, detail=detail)
+ 
+ 
+ def coerce_tool_result_content(
+@@ -166,14 +174,32 @@ def coerce_tool_result_content(
+             if isinstance(detail_any, str) and detail_any in {"low", "high", "auto"}:
+                 detail = cast(Literal["low", "high", "auto"], detail_any)
+ 
++            artifact_ref_any = obj.get("artifact_ref")
++            artifact_ref = dict(artifact_ref_any) if isinstance(artifact_ref_any, dict) else None
++
+             image_url: Any = obj.get("image_url") or obj.get("url")
+             if isinstance(image_url, str) and image_url.strip():
+-                return _image_block_from_image_url(image_url.strip(), detail=detail)
++                return _image_block_from_image_url(
++                    image_url.strip(),
++                    detail=detail,
++                    artifact_ref=artifact_ref,
++                )
+ 
+             b64: Any = obj.get("base64")
+             media_type: Any = obj.get("media_type") or obj.get("mime_type") or "image/jpeg"
+             if isinstance(b64, str) and b64:
+-                return ImageBlock(base64=b64, mime_type=str(media_type or "image/jpeg"), detail=detail)
++                return ImageBlock(
++                    base64=b64,
++                    artifact_ref=artifact_ref,
++                    mime_type=str(media_type or "image/jpeg"),
++                    detail=detail,
++                )
++            if artifact_ref:
++                return ImageBlock(
++                    artifact_ref=artifact_ref,
++                    mime_type=str(media_type or "image/jpeg"),
++                    detail=detail,
++                )
+             return None
+ 
+         # Unknown mapping: try to preserve any user-visible text-ish payload.

@@ -24,6 +24,7 @@ import requests
 
 from nexsight.answer_grading import (
     effective_answer_spec,
+    extract_choice_label,
     judge_answer_spec_prediction,
 )
 
@@ -118,6 +119,10 @@ def resolve_video_path(videos_root: Path, video_name: str) -> Path:
     if raw.is_absolute():
         return raw
     candidates = [videos_root / raw, videos_root / "videos" / raw, videos_root / "data" / raw]
+    if not raw.suffix:
+        for base in (videos_root, videos_root / "videos", videos_root / "data"):
+            for extension in (".mp4", ".webm", ".mkv", ".mov", ".avi", ".flv", ".ts"):
+                candidates.append(base / f"{raw}{extension}")
     for candidate in candidates:
         if candidate.is_file():
             return candidate.resolve()
@@ -178,46 +183,171 @@ def select_frame_indices(total_frames: int, num_frames: int, nested_base_frames:
     return sorted(selected)
 
 
+def read_cv2_frame_with_backoff(
+    cap: cv2.VideoCapture,
+    requested_index: int,
+) -> tuple[np.ndarray, int] | None:
+    """Read a requested frame, tolerating containers that over-report their tail."""
+    attempted: set[int] = set()
+    for backoff in (0, 1, 2, 3, 4, 5, 10, 25, 50):
+        frame_index = max(0, int(requested_index) - backoff)
+        if frame_index in attempted:
+            continue
+        attempted.add(frame_index)
+        cap.set(cv2.CAP_PROP_POS_FRAMES, frame_index)
+        ok, frame = cap.read()
+        if ok and frame is not None:
+            actual_index = max(0, int(cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1)
+            return frame, actual_index
+    return None
+
+
+def read_video_frames_pyav(
+    video_path: Path,
+    num_frames: int,
+    nested_base_frames: int = 0,
+) -> tuple[list[np.ndarray], list[float], dict[str, Any]]:
+    """Decode uniform frames with PyAV, including software AV1 via libdav1d."""
+    try:
+        import av
+    except ImportError as exc:  # pragma: no cover - depends on the runtime extras
+        raise RuntimeError(
+            f"PyAV is required to decode this video but is not installed: {video_path}"
+        ) from exc
+
+    container = av.open(str(video_path))
+    try:
+        if not container.streams.video:
+            raise RuntimeError(f"No video stream found in {video_path}")
+        stream = container.streams.video[0]
+        rate = stream.average_rate or stream.base_rate or stream.guessed_rate
+        fps = float(rate) if rate is not None else 0.0
+        if fps <= 0:
+            raise RuntimeError(f"Invalid PyAV frame rate for {video_path}: fps={fps}")
+        if stream.duration is not None and stream.time_base is not None:
+            duration_sec = float(stream.duration * stream.time_base)
+        elif container.duration is not None:
+            duration_sec = float(container.duration / av.time_base)
+        else:
+            raise RuntimeError(f"Invalid PyAV duration for {video_path}")
+        if duration_sec <= 0:
+            raise RuntimeError(f"Invalid PyAV duration for {video_path}: {duration_sec}")
+
+        estimated_total_frames = max(num_frames, int(round(duration_sec * fps)))
+        requested_indices = select_frame_indices(
+            estimated_total_frames,
+            num_frames,
+            nested_base_frames,
+        )
+        requested_times = [
+            min(index / fps, max(0.0, duration_sec - 1.0 / fps))
+            for index in requested_indices
+        ]
+
+        frames: list[np.ndarray] = []
+        timestamps: list[float] = []
+        actual_indices: list[int] = []
+        for requested_time in requested_times:
+            decoded = None
+            # Container durations can over-run the final decodable frame. Increasing
+            # seek backoff still returns the true tail frame without transcoding.
+            for seek_backoff in (0.0, 1.0 / fps, 0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 30.0):
+                seek_time = max(0.0, requested_time - seek_backoff)
+                container.seek(
+                    max(0, int(seek_time * av.time_base)),
+                    any_frame=False,
+                    backward=True,
+                )
+                last_decoded = None
+                for frame in container.decode(stream):
+                    frame_time = float(frame.time) if frame.time is not None else None
+                    if frame_time is None:
+                        continue
+                    last_decoded = (frame, frame_time)
+                    if frame_time + 0.5 / fps >= requested_time:
+                        decoded = last_decoded
+                        break
+                if decoded is None and last_decoded is not None:
+                    decoded = last_decoded
+                if decoded is not None:
+                    break
+            if decoded is None:
+                raise RuntimeError(
+                    f"PyAV failed to decode timestamp {requested_time:.3f} from {video_path}"
+                )
+            frame, actual_time = decoded
+            frames.append(frame.to_ndarray(format="bgr24"))
+            timestamps.append(actual_time)
+            actual_indices.append(max(0, int(round(actual_time * fps))))
+
+        codec_name = getattr(stream.codec_context, "name", None)
+        width = int(stream.codec_context.width or frames[0].shape[1])
+        height = int(stream.codec_context.height or frames[0].shape[0])
+        return frames, timestamps, {
+            "fps": fps,
+            "total_frames": estimated_total_frames,
+            "duration_sec": duration_sec,
+            "width": width,
+            "height": height,
+            "codec": codec_name,
+            "decoder_backend": "pyav",
+            "sampling_strategy": "nested_gap_fill" if nested_base_frames else "uniform_linspace",
+            "nested_base_frames": nested_base_frames,
+            "sampled_frame_indices": actual_indices,
+        }
+    finally:
+        container.close()
+
+
 def read_video_frames(
     video_path: Path,
     num_frames: int,
     nested_base_frames: int = 0,
 ) -> tuple[list[np.ndarray], list[float], dict[str, Any]]:
     cap = cv2.VideoCapture(str(video_path))
-    if not cap.isOpened():
-        raise RuntimeError(f"Failed to open video: {video_path}")
+    fallback_reason: str | None = None
     try:
+        if not cap.isOpened():
+            fallback_reason = f"Failed to open video: {video_path}"
+            return read_video_frames_pyav(video_path, num_frames, nested_base_frames)
         fps = float(cap.get(cv2.CAP_PROP_FPS))
         total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
         width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
         height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
         if fps <= 0 or total_frames <= 0:
-            raise RuntimeError(f"Invalid metadata for {video_path}: fps={fps}, frames={total_frames}")
+            fallback_reason = f"Invalid metadata for {video_path}: fps={fps}, frames={total_frames}"
+            return read_video_frames_pyav(video_path, num_frames, nested_base_frames)
         indices = select_frame_indices(total_frames, num_frames, nested_base_frames)
         frames: list[np.ndarray] = []
         timestamps: list[float] = []
         actual_indices: list[int] = []
         for frame_index in indices:
-            cap.set(cv2.CAP_PROP_POS_FRAMES, int(frame_index))
-            ok, frame = cap.read()
-            if not ok or frame is None:
-                raise RuntimeError(f"Failed to decode frame {frame_index} from {video_path}")
-            actual_index = max(0, int(cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1)
+            result = read_cv2_frame_with_backoff(cap, frame_index)
+            if result is None:
+                fallback_reason = f"Failed to decode frame {frame_index} from {video_path}"
+                break
+            frame, actual_index = result
             frames.append(frame)
             timestamps.append(actual_index / fps)
             actual_indices.append(actual_index)
-        return frames, timestamps, {
-            "fps": fps,
-            "total_frames": total_frames,
-            "duration_sec": (total_frames - 1) / fps,
-            "width": width,
-            "height": height,
-            "sampling_strategy": "nested_gap_fill" if nested_base_frames else "uniform_linspace",
-            "nested_base_frames": nested_base_frames,
-            "sampled_frame_indices": actual_indices,
-        }
+        if fallback_reason is None:
+            return frames, timestamps, {
+                "fps": fps,
+                "total_frames": total_frames,
+                "duration_sec": (actual_indices[-1] if actual_indices else total_frames - 1) / fps,
+                "width": width,
+                "height": height,
+                "decoder_backend": "opencv",
+                "sampling_strategy": "nested_gap_fill" if nested_base_frames else "uniform_linspace",
+                "nested_base_frames": nested_base_frames,
+                "sampled_frame_indices": actual_indices,
+            }
     finally:
         cap.release()
+    try:
+        return read_video_frames_pyav(video_path, num_frames, nested_base_frames)
+    except Exception as exc:
+        raise RuntimeError(fallback_reason or f"Failed to decode video: {video_path}") from exc
 
 
 def build_storyboards(
@@ -354,13 +484,31 @@ def image_data_uri(path: Path) -> str:
     return f"data:image/jpeg;base64,{encoded}"
 
 
-def render_question(record: dict[str, Any], manifest: dict[str, Any], input_mode: str) -> str:
+def render_question(
+    record: dict[str, Any],
+    manifest: dict[str, Any],
+    input_mode: str,
+    prompt_profile: str = "nexsight",
+) -> str:
+    if prompt_profile == "lvbench_official":
+        return (
+            f"{record.get('question', '').strip()}\n"
+            "Please select the best answer from the options above and directly provide "
+            "the letter representing your choice without giving any explanation."
+        )
     answer_spec = record.get("answer_spec") or {}
     if answer_spec.get("kind") == "ordered_list":
         format_instruction = (
             'Return a valid JSON array inside the tags, for example '
             '<answer>["B","D","A","C"]</answer>. Preserve exact visible text '
             "when the requested items are text."
+        )
+    elif answer_spec.get("kind") == "choice":
+        labels = answer_spec.get("labels") or ["A", "B", "C", "D"]
+        choices = ", ".join(str(label) for label in labels)
+        format_instruction = (
+            f"Return only one choice label ({choices}) inside the tags, "
+            "for example <answer>A</answer>."
         )
     else:
         format_instruction = "Return only the short answer inside the tags, for example <answer>CASEMIRO</answer>."
@@ -397,9 +545,10 @@ def build_payload(
     input_mode: str,
     image_detail: str,
     temperature: float | None,
+    prompt_profile: str = "nexsight",
 ) -> dict[str, Any]:
     content: list[dict[str, Any]] = [
-        {"type": "text", "text": render_question(record, manifest, input_mode)}
+        {"type": "text", "text": render_question(record, manifest, input_mode, prompt_profile)}
     ]
     visual_items = manifest["images"] if input_mode == "frames" else manifest["sheets"]
     for item in visual_items:
@@ -409,12 +558,14 @@ def build_payload(
                 "image_url": {"url": image_data_uri(Path(item["path"])), "detail": image_detail},
             }
         )
-    system_prompt = FRAME_SYSTEM_PROMPT if input_mode == "frames" else STORYBOARD_SYSTEM_PROMPT
     payload: dict[str, Any] = {
         "model": model,
-        "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": content}],
+        "messages": [{"role": "user", "content": content}],
         "max_completion_tokens": max_completion_tokens,
     }
+    if prompt_profile != "lvbench_official":
+        system_prompt = FRAME_SYSTEM_PROMPT if input_mode == "frames" else STORYBOARD_SYSTEM_PROMPT
+        payload["messages"].insert(0, {"role": "system", "content": system_prompt})
     if reasoning_effort:
         payload["reasoning_effort"] = reasoning_effort
     if temperature is not None:
@@ -450,7 +601,9 @@ def build_request_audit(
             }
         )
     messages = payload.get("messages") or []
-    user_content = messages[1].get("content") if len(messages) > 1 else []
+    system_message = next((item for item in messages if item.get("role") == "system"), None)
+    user_message = next((item for item in messages if item.get("role") == "user"), {})
+    user_content = user_message.get("content") or []
     query_text = next(
         (
             item.get("text")
@@ -462,7 +615,11 @@ def build_request_audit(
     request = {
         "model": payload.get("model"),
         "messages": [
-            {"role": "system", "content": messages[0].get("content") if messages else None},
+            *(
+                [{"role": "system", "content": system_message.get("content")}]
+                if system_message
+                else []
+            ),
             {
                 "role": "user",
                 "content": [
@@ -588,9 +745,14 @@ def response_text(payload: dict[str, Any]) -> tuple[str, str, dict[str, Any]]:
     return text, reasoning, metadata
 
 
-def extract_answer(text: str) -> str | None:
+def extract_answer(text: str, answer_spec: dict[str, Any] | None = None) -> str | None:
     match = ANSWER_RE.search(text)
-    return match.group(1).strip() if match else None
+    if match:
+        return match.group(1).strip()
+    if isinstance(answer_spec, dict) and answer_spec.get("kind") == "choice":
+        labels = answer_spec.get("labels")
+        return extract_choice_label(text, labels if isinstance(labels, list) else None)
+    return None
 
 
 def canonical_text(value: Any) -> str:
@@ -674,6 +836,12 @@ def main() -> int:
     parser.add_argument("--num-frames", type=int, default=32)
     parser.add_argument("--nested-base-frames", type=int, default=0)
     parser.add_argument("--input-mode", choices=("frames", "storyboard"), default="storyboard")
+    parser.add_argument(
+        "--prompt-profile",
+        choices=("nexsight", "lvbench_official"),
+        default="nexsight",
+        help="Prompt contract; lvbench_official reproduces the benchmark paper's choice-only instruction",
+    )
     parser.add_argument("--frame-jpeg-quality", type=int, default=95)
     parser.add_argument("--image-detail", choices=("low", "high"), default="high")
     parser.add_argument("--frame-max-width", type=int, default=0)
@@ -736,6 +904,7 @@ def main() -> int:
         "data": str(args.data.resolve()),
         "only_errors_from": str(error_source) if error_source else None,
         "videos_root": str(args.videos_root.resolve()),
+        "prompt_profile": args.prompt_profile,
         "sampling": {
             "input_mode": args.input_mode,
             "num_frames": args.num_frames,
@@ -823,6 +992,7 @@ def main() -> int:
                 args.input_mode,
                 args.image_detail,
                 args.temperature,
+                args.prompt_profile,
             )
             request_audit = build_request_audit(qid, payload, manifest, args.input_mode, run_id, args.image_detail)
             request_audit_id = request_audit["request_audit_id"]
@@ -852,8 +1022,8 @@ def main() -> int:
                 record_attempt,
             )
             text, reasoning, metadata = response_text(response)
-            answer = extract_answer(text)
             answer_spec = effective_answer_spec(record)
+            answer = extract_answer(text, answer_spec)
             parsed = parse_prediction(answer, answer_spec)
             score = score_prediction(parsed, answer_spec)
             judge_result = judge_answer_spec_prediction(

@@ -61,6 +61,20 @@ DEFAULT_VISUAL_TOOLS = (
     "sub-agent-think_with_image_agent",
 )
 
+# These tools operate on the benchmark sample's source video. The model may
+# repeat or abbreviate a long path incorrectly, so execution must bind the path
+# to the authoritative value placed in AgentState by the evaluator.
+DEFAULT_VIDEO_PATH_TOOLS = (
+    "get_video_metadata",
+    "glance_video",
+    "watch_clip",
+    "save_frame",
+    "run_video_ocr_timeline",
+    "run_video_object_detect_timeline",
+    "embed_video_frames",
+    "retrieve_video_frames",
+)
+
 DEFAULT_IDEMPOTENT_TOOLS = DEFAULT_VISUAL_TOOLS + (
     "get_video_metadata",
     "file_read",
@@ -657,6 +671,42 @@ class HarnessControlMiddleware(Middleware):
             logger.info("[HarnessControl] rewrote %s output_path under artifact_root", params.tool_name)
         return replace(params, parameters=parameters, execution_params=execution_params)
 
+    def _bind_authoritative_video_path(
+        self,
+        params: ToolCallParams,
+        state: _AgentHarnessState,
+    ) -> ToolCallParams:
+        if params.tool_name not in DEFAULT_VIDEO_PATH_TOOLS:
+            return params
+        authoritative = str(
+            params.agent_state.get_context_value("video_path", "") or ""
+        ).strip()
+        if not authoritative:
+            return params
+
+        original = str(params.parameters.get("video_path", "") or "").strip()
+        if self._video_path_keys(original) == self._video_path_keys(authoritative):
+            return params
+
+        parameters = dict(params.parameters)
+        execution_params = dict(params.execution_params)
+        parameters["video_path"] = authoritative
+        execution_params.update(parameters)
+        execution_params["agent_state"] = params.agent_state
+        self._append_checkpoint_event(
+            state,
+            "video_path_bound",
+            tool_name=params.tool_name,
+            tool_call_id=params.tool_call_id,
+            requested_video_path=original or None,
+            authoritative_video_path=authoritative,
+        )
+        logger.warning(
+            "[HarnessControl] bound %s video_path to the evaluator sample",
+            params.tool_name,
+        )
+        return replace(params, parameters=parameters, execution_params=execution_params)
+
     @staticmethod
     def _video_path_keys(value: Any) -> tuple[str, ...]:
         raw = str(value or "").strip()
@@ -1185,7 +1235,8 @@ class HarnessControlMiddleware(Middleware):
         if policy_error is not None:
             return policy_error
 
-        bounded_params = self._adapt_glance_coverage(params, state)
+        bounded_params = self._bind_authoritative_video_path(params, state)
+        bounded_params = self._adapt_glance_coverage(bounded_params, state)
         bounded_params = self._bound_timeline_sampling(bounded_params, state)
         bounded_params = self._bound_scratch_read(bounded_params, state)
         cache_key = self._tool_cache_key(tool_name, bounded_params.parameters)

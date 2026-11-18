@@ -1,72 +1,70 @@
 # NexSight
 
-NexSight is the video-understanding application and evaluation layer built on
-top of the NexAU agent framework. It collects the reusable video tools,
-agentic evaluation harness, benchmark manifests, model configurations,
-middleware, trace artifacts, and vision MCP service that previously lived in
-`examples/video_understanding_agent`.
+NexSight provides a video-understanding agent, an evaluation harness, and diagnostic baselines built on NexAU. The source includes uniform-frame Direct inference, tool-based inference, evidence-assisted Oracle diagnostics, a controlled matched-observation evaluator, and multiple-choice scoring adapters.
 
-## Repository layout
+This is a code release. It does not supply benchmark videos, new question manifests, model weights, private model services, or the frozen artifacts needed to reproduce every historical paper table. The defaults in the source are not a declaration of the historical Core310 experimental protocol. See [evaluation and provenance](docs/EVALUATION.md) before comparing runs.
 
-```text
-NexSight/
-├── nexsight/              # Installable Python package
-│   ├── harness/           # Agent/direct/oracle evaluation harnesses
-│   ├── data/              # SFT and trace conversion utilities
-│   └── validation/        # Config and audit validators
-├── configs/
-│   ├── agents/            # Video-agent and ablation configurations
-│   ├── image_agent/       # Image sub-agent configurations
-│   ├── prompts/           # Video-agent prompts
-│   └── tools/             # Video and generic tool schemas
-├── benchmarks/            # Versionable manifests and curated annotations
-├── services/vision_mcp/   # OCR/detection MCP service
-├── skills/                # Long-video benchmark construction workflow
-├── scripts/               # Stable entry points and experiment launchers
-├── tests/                 # Offline unit tests and explicit manual tests
-└── docs/                  # Design, harness, and benchmark documentation
-```
+## Installation
 
-Runtime outputs are intentionally not source code. Keep `artifacts/`,
-`results/`, extracted frames, model weights, and scheduler logs in ignored
-directories or point `NEXSIGHT_RUNTIME_ROOT` at external storage.
-
-## Development
-
-NexSight declares the released `nexau>=0.3.5` package, so this directory can be
-moved into its own Git repository without a parent-directory dependency:
+Use Python 3.12 or newer. NexSight requires a compatible NexAU source installation; public package-index availability is not established. The integration reference is NexAU 0.3.5 at commit `43c4eb6176fb9c5058918b53afbf1770dcda7906`. From the root of your NexSight checkout, users with access to the parent repository can prepare it as follows:
 
 ```bash
-cd NexSight
-cp .env.example .env
-uv sync --extra dev
-uv run nexsight-validate
-uv run pytest tests/unit
+python3.12 -m venv .venv
+source .venv/bin/activate
+git clone git@github.com:china-qijizhifeng/NexVideoAgent.git ../NexVideoAgent
+git -C ../NexVideoAgent checkout --detach 43c4eb6176fb9c5058918b53afbf1770dcda7906
+git -C ../NexVideoAgent apply --check "$PWD/integrations/nexau-artifact-ref.patch"
+git -C ../NexVideoAgent apply "$PWD/integrations/nexau-artifact-ref.patch"
+python -m pip install -e ../NexVideoAgent
+python -m pip install -e '.[dev]'
 ```
 
-While developing NexSight beside this NexAU source checkout, you can override
-the installed package after syncing with `uv pip install -e ..`.
+Configure dependency access before installation. Access to that SSH repository is required by these instructions; this release does not establish that the complete runtime is anonymously installable. The [compatibility patch](integrations/README.md) retains image artifact references required by the trace pipeline. Editable installation also keeps the repository's YAML configurations and prompt files available at their expected paths.
 
-Run the default video agent with:
+PyAV is included in the declared dependencies and is used by the matched-observation adapter. Vision experts require a separately configured service and its dependencies; see [services/vision_mcp](services/vision_mcp) and the evaluation guide.
+
+## Configure a model
+
+Set the non-secret connection settings for your own OpenAI-compatible vision endpoint:
 
 ```bash
-uv run nexsight-agent \
-  --video /path/to/video.mp4 \
-  --question "What happens in this video?"
+export LLM_MODEL="your-vision-model"
+export LLM_BASE_URL="https://your-provider.example/v1"
+export LLM_TEMPERATURE="0"
+export LLM_MAX_TOKENS="8192"
+export NEXSIGHT_RUNTIME_ROOT="$PWD/artifacts"
 ```
 
-Run the agent harness with:
+Supply `LLM_API_KEY` through your environment or secret manager; do not commit it. Confirm your endpoint supports the chosen image and reasoning parameters. Agent configurations also select prompts, tools, subagents, MCP services, and optional tracing. Review these settings rather than assuming the default YAML is ready for your environment.
+
+## Entry points
+
+| Workflow | Entry point | Details |
+| --- | --- | --- |
+| One video and question | `nexsight-agent` | Agent configuration in `configs/agents/` |
+| Tool-based evaluation | `nexsight-eval` | Explicit harness budgets and saved trajectories |
+| Uniform-frame Direct | `nexsight-direct-eval` | Individual frames or storyboard sheets |
+| Evidence-assisted diagnostic | `nexsight-oracle-eval` | Oracle or shifted-time evidence; image or replayed-tool delivery |
+| Matched observation | `python -m nexsight.harness.eval_matched_observation` | Archived, frozen-cohort controlled protocol |
+| Video-MME / LVBench scoring | `nexsight-videomme-score`, `nexsight-lvbench-score` | Deterministic choice scoring over a supplied manifest |
+| Optional saved-answer Judge | `python -m nexsight.harness.judge_saved_predictions` | Generic Judge, separate from the paper's final SDK Judge |
+
+Run an entry point with `--help` for its arguments. [EVALUATION.md](docs/EVALUATION.md) includes manifest preparation, one-question commands, output auditing, and protocol limitations.
+
+## Source map
+
+- [nexsight/harness](nexsight/harness): inference, budget controls, diagnostics, and analysis.
+- [video_tools.py](nexsight/video_tools.py), [image_tools.py](nexsight/image_tools.py), and [ledger_tools.py](nexsight/ledger_tools.py): observation and evidence tools.
+- [configs](configs): agent YAML, prompts, and tool definitions.
+- [scripts](scripts): manifest builders.
+- [nexsight/benchmarks](nexsight/benchmarks): benchmark-specific scoring.
+- [tests/unit](tests/unit): unit tests; these are not end-to-end model-service acceptance tests.
+
+For a local unit check after installing dependencies:
 
 ```bash
-uv run nexsight-eval \
-  --config configs/agents/video_understanding_agent.yaml \
-  --data benchmarks/manifests/video_agent_test_bench.jsonl \
-  --videos_root /path/to/videos \
-  --out predictions.jsonl
+python -m nexsight.validation.layout
+python -m pytest tests/unit
 ```
 
-The copied files in the old `examples/video_understanding_agent` directory are
-kept temporarily as compatibility/reference material. NexSight is the intended
-new ownership boundary; deleting the old copies should happen only after the
-remaining experiment launchers have been ported and a representative benchmark
-run has passed.
+Prepare dataset manifests locally using the documented builders and adapters. Dataset-specific profile files and new question manifests are not included in this code package.

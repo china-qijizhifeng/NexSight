@@ -6,6 +6,8 @@ readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
   "nexau>=0.3.5",
+  "openai>=1.0",
+  "av>=12.0",
   "numpy>=2.0",
   "opencv-python>=4.12.0.88",
   "pillow>=11.3.0",
@@ -39,6 +41,8 @@ nexsight-agent = "nexsight.cli:main"
 nexsight-eval = "nexsight.harness.eval_traffic_open_qa:main"
 nexsight-direct-eval = "nexsight.harness.eval_direct_uniform_frames:main"
 nexsight-oracle-eval = "nexsight.harness.eval_oracle_evidence:main"
+nexsight-videomme-score = "nexsight.benchmarks.videomme:main"
+nexsight-lvbench-score = "nexsight.benchmarks.lvbench:main"
 nexsight-validate = "nexsight.validation.layout:main"
 
 [build-system]

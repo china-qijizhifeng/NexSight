@@ -33,7 +33,7 @@ import tempfile
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Generator, List, Optional, Tuple
 
 try:
     import cv2
@@ -161,6 +161,70 @@ def _format_duration(seconds: float) -> str:
     if hours > 0:
         return f"{hours:02d}:{minutes:02d}:{secs:05.2f}"
     return f"{minutes:02d}:{secs:05.2f}"
+
+
+def _decode_frames_pyav_at_times(
+    video_path: str | Path,
+    requested_times: List[float],
+) -> Generator[Tuple[np.ndarray, float], None, None]:
+    """Decode requested timestamps with PyAV as a software-codec fallback.
+
+    OpenCV metadata can remain readable while random frame decoding fails for
+    AV1 and some VP9 containers. PyAV/libdav1d decodes the original source
+    directly, without transcoding it or lowering the configured output quality.
+    """
+    try:
+        import av
+    except ImportError as exc:  # pragma: no cover - depends on runtime extras
+        raise RuntimeError("PyAV is unavailable for software video decoding") from exc
+
+    container = av.open(str(video_path))
+    try:
+        if not container.streams.video:
+            raise RuntimeError(f"No video stream found in {video_path}")
+        stream = container.streams.video[0]
+        # libdav1d's automatic thread count can retain many 8K reference frames
+        # at once on large CPU hosts. Two decode threads keep the per-worker
+        # memory bounded without changing source pixels or JPEG output quality.
+        stream.codec_context.thread_count = 2
+        rate = stream.average_rate or stream.base_rate or stream.guessed_rate
+        video_fps = float(rate) if rate is not None else 0.0
+        if video_fps <= 0:
+            raise RuntimeError(f"Invalid PyAV frame rate for {video_path}: {video_fps}")
+
+        for requested_time_raw in requested_times:
+            requested_time = max(0.0, float(requested_time_raw))
+            decoded = None
+            for seek_backoff in (0.0, 1.0 / video_fps, 0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 30.0):
+                seek_time = max(0.0, requested_time - seek_backoff)
+                container.seek(
+                    max(0, int(seek_time * av.time_base)),
+                    any_frame=False,
+                    backward=True,
+                )
+                last_decoded = None
+                for frame in container.decode(stream):
+                    frame_time = float(frame.time) if frame.time is not None else None
+                    if frame_time is None:
+                        continue
+                    last_decoded = (frame, frame_time)
+                    if frame_time + 0.5 / video_fps >= requested_time:
+                        decoded = last_decoded
+                        break
+                if decoded is None and last_decoded is not None:
+                    decoded = last_decoded
+                if decoded is not None:
+                    break
+            if decoded is None:
+                raise RuntimeError(
+                    f"PyAV failed to decode timestamp {requested_time:.3f} from {video_path}"
+                )
+            frame, actual_time = decoded
+            # Yield one source frame at a time so an 8K clip never retains a
+            # whole 30-frame sampling window as raw BGR arrays in memory.
+            yield frame.to_ndarray(format="bgr24"), actual_time
+    finally:
+        container.close()
 
 
 def _normalize_embedding_instruction(instruction: Optional[str]) -> str:
@@ -442,6 +506,7 @@ def glance_video(
             # Sample frames
             images = []
             frame_info = []
+            decoder_backend = "opencv"
             
             for idx, frame_idx in enumerate(frame_indices):
                 cap.set(cv2.CAP_PROP_POS_FRAMES, frame_idx)
@@ -520,6 +585,61 @@ def glance_video(
                 if artifact_ref is not None:
                     frame_record["artifact_ref"] = artifact_ref
                 frame_info.append(frame_record)
+
+            # Some OpenCV builds can inspect AV1/VP9 metadata but cannot decode
+            # frames. Fall back only when OpenCV produced no usable image so the
+            # normal fast path and its exact output remain unchanged.
+            if not images:
+                decoder_backend = "pyav"
+                decoded_frames = _decode_frames_pyav_at_times(
+                    video_path,
+                    [frame_idx / fps for frame_idx in frame_indices],
+                )
+                for idx, (req_frame_idx, (frame, timestamp)) in enumerate(
+                    zip(frame_indices, decoded_frames)
+                ):
+                    actual_frame_pos = int(round(timestamp * fps))
+                    jpeg_bytes = _encode_frame_to_jpeg(
+                        frame,
+                        target_height=target_height,
+                        jpeg_quality=75,
+                    )
+                    data_uri = _jpeg_bytes_to_data_uri(jpeg_bytes)
+                    artifact_ref = _persist_frame_artifact(
+                        jpeg_bytes,
+                        tool_name="glance_video",
+                        video_path=video_path,
+                        frame_index=actual_frame_pos,
+                        timestamp_sec=timestamp,
+                        agent_state=agent_state,
+                        extra={
+                            "requested_frame_index": req_frame_idx,
+                            "target_height": target_height,
+                            "jpeg_quality": 75,
+                            "decoder_backend": decoder_backend,
+                        },
+                    )
+                    image_payload: dict[str, Any] = {
+                        "type": "image",
+                        "image_url": data_uri,
+                        "detail": "high" if target_height >= 360 else "low",
+                    }
+                    if artifact_ref is not None:
+                        image_payload["artifact_ref"] = artifact_ref
+                    images.append(image_payload)
+
+                    position_offset = abs(actual_frame_pos - req_frame_idx) / fps if fps > 0 else 0
+                    frame_record = {
+                        "frame_number": idx + 1,
+                        "frame_index": actual_frame_pos,
+                        "requested_frame_index": req_frame_idx,
+                        "timestamp": round(timestamp, 2),
+                        "timestamp_formatted": _format_duration(timestamp),
+                        "position_offset_seconds": round(position_offset, 2) if position_offset > 0.1 else 0,
+                    }
+                    if artifact_ref is not None:
+                        frame_record["artifact_ref"] = artifact_ref
+                    frame_info.append(frame_record)
             
             # Calculate output resolution
             scale = target_height / height if height > target_height else 1
@@ -560,6 +680,7 @@ Frame timestamps:
                     "sample_interval_frames": sample_interval,
                     "output_resolution": f"{output_width}x{output_height}",
                     "frame_info": frame_info,
+                    "decoder_backend": decoder_backend,
                 },
             }
             
@@ -776,6 +897,7 @@ def watch_clip(
             # ---- Sample frames ----
             images: list[dict[str, Any]] = []
             frame_info: list[dict[str, Any]] = []
+            decoder_backend = "opencv"
 
             if target_height >= 640:
                 jpeg_q = 100
@@ -835,6 +957,60 @@ def watch_clip(
                 if artifact_ref is not None:
                     frame_record["artifact_ref"] = artifact_ref
                 frame_info.append(frame_record)
+
+            if not images:
+                decoder_backend = "pyav"
+                decoded_frames = _decode_frames_pyav_at_times(
+                    video_path,
+                    [req_frame_idx / video_fps for req_frame_idx in frame_indices],
+                )
+                for req_frame_idx, (frame, timestamp) in zip(frame_indices, decoded_frames):
+                    actual_frame_pos = int(round(timestamp * video_fps))
+                    jpeg_bytes = _encode_frame_to_jpeg(
+                        frame,
+                        target_height=target_height,
+                        jpeg_quality=jpeg_q,
+                    )
+                    data_uri = _jpeg_bytes_to_data_uri(jpeg_bytes)
+                    artifact_ref = _persist_frame_artifact(
+                        jpeg_bytes,
+                        tool_name="watch_clip",
+                        video_path=video_path,
+                        frame_index=actual_frame_pos,
+                        timestamp_sec=timestamp,
+                        agent_state=agent_state,
+                        extra={
+                            "requested_frame_index": req_frame_idx,
+                            "target_height": target_height,
+                            "jpeg_quality": jpeg_q,
+                            "decoder_backend": decoder_backend,
+                        },
+                    )
+                    position_offset = (
+                        abs(actual_frame_pos - req_frame_idx) / video_fps
+                        if video_fps > 0
+                        else 0.0
+                    )
+                    image_payload = {
+                        "type": "image",
+                        "image_url": data_uri,
+                        "detail": "high" if target_height >= 360 else "low",
+                    }
+                    if artifact_ref is not None:
+                        image_payload["artifact_ref"] = artifact_ref
+                    images.append(image_payload)
+
+                    frame_record = {
+                        "frame_number": len(images),
+                        "frame_index": actual_frame_pos,
+                        "requested_frame_index": req_frame_idx,
+                        "timestamp": round(timestamp, 2),
+                        "timestamp_formatted": _format_duration(timestamp),
+                        "position_offset_seconds": round(position_offset, 2) if position_offset > 0.1 else 0,
+                    }
+                    if artifact_ref is not None:
+                        frame_record["artifact_ref"] = artifact_ref
+                    frame_info.append(frame_record)
 
             if not images:
                 return {"success": False, "error": "Failed to extract any frames from the clip"}
@@ -901,6 +1077,7 @@ Frame timestamps:
                     "sampling_mode": sampling_mode,
                     "output_resolution": f"{output_width}x{output_height}",
                     "frame_info": frame_info,
+                    "decoder_backend": decoder_backend,
                 },
             }
 
@@ -1018,16 +1195,20 @@ def save_frame(video_path: str, timestamp: float, output_path: str = None, targe
             
             ret, frame = cap.read()
             
-            if not ret:
-                return {
-                    "success": False,
-                    "error": f"Failed to read frame at timestamp {timestamp}s (frame {frame_idx})",
-                }
-            
-            # Use actual position for verification
-            actual_frame_pos = int(cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1  # -1 because read() advances position
-            if actual_frame_pos < 0:
-                actual_frame_pos = frame_idx  # Fallback to requested frame_idx
+            decoder_backend = "opencv"
+            if not ret or frame is None:
+                decoder_backend = "pyav"
+                decoded_frames = _decode_frames_pyav_at_times(video_path, [timestamp])
+                try:
+                    frame, actual_timestamp = next(decoded_frames)
+                finally:
+                    decoded_frames.close()
+                actual_frame_pos = int(round(actual_timestamp * video_fps))
+            else:
+                # Use actual position for verification
+                actual_frame_pos = int(cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1  # -1 because read() advances position
+                if actual_frame_pos < 0:
+                    actual_frame_pos = frame_idx  # Fallback to requested frame_idx
             
             # Warn if positioning mismatch is significant
             position_offset = abs(actual_frame_pos - frame_idx) / video_fps if video_fps > 0 else 0
@@ -1084,6 +1265,7 @@ def save_frame(video_path: str, timestamp: float, output_path: str = None, targe
                 "original_resolution": f"{width}x{height}",
                 "cropped_resolution": f"{cropped_width}x{cropped_height}",
                 "center_crop_ratio": SAVE_FRAME_CENTER_CROP_RATIO,
+                "decoder_backend": decoder_backend,
                 "message": f"Frame saved successfully. You can now use this path with MCP tools: {output_path}",
             }
             

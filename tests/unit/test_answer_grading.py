@@ -1,6 +1,30 @@
 from nexsight import answer_grading as MODULE
 
 
+def test_canonical_grader_is_bundled_with_the_package() -> None:
+    from pathlib import Path
+
+    source = MODULE.canonical_grader_source_path()
+    assert source.is_file()
+    assert source.parent == Path(MODULE.__file__).resolve().parent
+
+
+def test_non_choice_grading_preserves_the_bundled_canonical_implementation() -> None:
+    from nexsight import _canonical_answer_grading as canonical
+
+    cases = [
+        ({"kind": "integer", "value": 3}, "3 people"),
+        ({"kind": "integer", "value": 3}, "3 people in 2 scenes"),
+        ({"kind": "timestamp", "value": 120, "tolerance": 2}, "00:02:01"),
+        ({"kind": "ordered_list", "value": ["enters", "leaves"]}, "enters then leaves"),
+        ({"kind": "text", "value": "Bus-42"}, "bus 42"),
+        ({"kind": "boolean", "value": True}, "no"),
+        ({"kind": "text", "value": "expected"}, None),
+    ]
+    for spec, prediction in cases:
+        assert MODULE.answer_spec_judge(spec, prediction) == canonical.answer_spec_judge(spec, prediction)
+
+
 def test_integer_accepts_a_single_number_with_a_unit() -> None:
     result = MODULE.answer_spec_judge({"kind": "integer", "value": 3}, "3 people")
 
@@ -41,6 +65,14 @@ def test_plain_answer_falls_back_to_normalized_text() -> None:
 
     assert answer_spec == {"kind": "text", "value": "Bus-42"}
     assert MODULE.answer_spec_judge(answer_spec, "bus 42")["correct"] is True
+
+
+def test_choice_accepts_one_unambiguous_label() -> None:
+    answer_spec = {"kind": "choice", "labels": ["A", "B", "C", "D"], "value": "C"}
+
+    assert MODULE.answer_spec_judge(answer_spec, "C.")["correct"] is True
+    assert MODULE.answer_spec_judge(answer_spec, "The best answer is C.")["correct"] is True
+    assert MODULE.answer_spec_judge(answer_spec, "A or C")["correct"] is False
 
 
 def test_post_rules_apply_the_same_time_tolerance_used_by_agent_runs() -> None:
