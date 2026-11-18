@@ -1,4 +1,33 @@
-# NexSight
+<p align="center">
+  <img src="website/assets/logo.webp" width="560" alt="NexSight">
+</p>
+
+<h1 align="center">NexSight: Verifiable Tasks for Fine-Grained<br>Agentic Long-Video Understanding</h1>
+
+<p align="center">
+  Tianci Xie<sup>1</sup> &middot; Li Chen<sup>2</sup> &middot;
+  Pinxue Guo<sup>3,*</sup> &middot; Rui Zheng<sup>3</sup>
+</p>
+<p align="center">
+  <sup>1</sup> Zhejiang University &nbsp; <sup>2</sup> Tongji University<br>
+  <sup>3</sup> Shanghai Qiji Zhifeng Co., Ltd.<br>
+  <sup>*</sup> Corresponding author
+</p>
+
+<p align="center">
+  <a href="https://nexsight-research.muthanks.chatgpt.site"><img src="https://img.shields.io/badge/Project_Page-Private_Preview-009E88?style=for-the-badge" alt="Project page — private preview"></a>
+  <a href="website/assets/NexSight-paper.pdf"><img src="https://img.shields.io/badge/Paper-PDF-184E64?style=for-the-badge" alt="Paper and supplementary material"></a>
+  <a href="https://github.com/china-qijizhifeng/NexSight"><img src="https://img.shields.io/badge/Code-GitHub-24292F?style=for-the-badge&logo=github" alt="Code on GitHub"></a>
+  <a href="benchmarks/annotations/core310/README.md"><img src="https://img.shields.io/badge/SightLine-Annotations-008B78?style=for-the-badge" alt="SightLine annotations"></a>
+</p>
+
+<p align="center">
+  <img src="website/assets/overview.webp" width="100%" alt="NexSight overview: verifiable task construction, active observation evaluation, and training supervision.">
+</p>
+
+NexSight connects **verifiable task construction**, **active observation evaluation**, and **training supervision** for fine-grained long-video understanding. SightForge constructs tasks and supervision; SightLoop provides a multiscale active observation harness; SightLine evaluates six capabilities through **310 tasks from 108 long videos**.
+
+## Code and data
 
 NexSight provides a video-understanding agent, an evaluation harness, and diagnostic baselines built on NexAU. The source includes uniform-frame Direct inference, tool-based inference, evidence-assisted Oracle diagnostics, a controlled matched-observation evaluator, and multiple-choice scoring adapters.
 
